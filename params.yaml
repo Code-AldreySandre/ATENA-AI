@@ -1,0 +1,19 @@
+# Configurações do Experimento de Classificação
+classification:
+  # Lista de anos que serão processados no loop do DVC
+  years:
+    - 2016
+    - 2017
+    - 2018
+    - 2019
+    - 2022
+    - 2023
+    - 2024
+    - 2025
+  
+  # Modelo escolhido (deve bater com o Enum do AvailableModels no Python)
+  # LLAMA_3_70B, GPT_4O, DEEPSEEK_V3, GEMINI_1_5_FLASH
+  model: "LLAMA_3_70B"
+
+  # Parâmetros do Modelo (Opcional, se quisermos passar via CLI depois)
+  temperature: 0.0

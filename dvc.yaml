@@ -1,0 +1,27 @@
+stages:
+
+  classify_questions:
+
+    foreach: ${classification.years}
+    do:
+      cmd: python src/main.py --year ${item} --model ${classification.model}
+      
+      # Dependências
+      deps:
+        - src/main.py
+        - src/services/classifier_service.py
+        - src/prompts/prompt_builder.py
+        # Monitora os dados de entrada específicos daquele ano
+        - data/interim/questions_json/${item}
+        # Nota: Se algum ano NÃO tiver pasta de imagens, comente a linha abaixo :>
+        - data/interim/images/${item}
+
+      # Se mudar o modelo no params.yaml, o DVC invalida o cache e roda tudo de novo com o novo modelo.
+      params:
+        - classification.model
+      
+      # Onde o arquivo final será salvo.
+      # O DVC vai rastrear esse JSON gerado.
+      outs:
+        - data/outputs/${item}/${classification.model}_answers.json:
+            cache: true # Salva no cache do DVC (útil para versionamento)

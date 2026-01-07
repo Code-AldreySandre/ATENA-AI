@@ -1,2 +1,38 @@
-/teste.txt
+# --- Python---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
 
+# --- Envs ---
+.env
+.env.local
+
+# --- IDEs  ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Logs ---
+*.log
+logs/
+
+# --- DVC  ---
+/data/raw
+/data/interim
+/data/processed
+/data/outputs
+/data/external
+
+# Cache local do DVC 
+.dvc/cache
+.dvc/tmp
+
+# --- MLflow & DagsHub ---
+mlruns/
+.dagshub/
