@@ -14,3 +14,7 @@ __pycache__
 # --- Temporários ---
 *.tmp
 ~*
+
+# --- Módulos de teste ---
+src/tests/
+data/outputs/test_sanity

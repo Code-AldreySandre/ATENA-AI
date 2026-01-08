@@ -28,6 +28,8 @@ logs/
 /data/processed
 /data/outputs
 /data/external
+src/tests/sanity_check.py
+data/outputs/test_sanity
 
 # Cache local do DVC 
 .dvc/cache

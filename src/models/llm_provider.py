@@ -26,7 +26,9 @@ class AvailableModels(Enum):
 
     # --- Meta Llama (Via Groq) ---
     LLAMA_3_2_11B_VISION = ("groq", "llama-3.2-11b-vision-preview")
-
+    LLAMA_3_70B = ("groq", "llama-3.3-70b-versatile") 
+    LLAMA_3_8B = ("groq", "llama-3.1-8b-instant")
+    
     # --- Google Gemini ---
     GEMINI_1_5_FLASH = ("google", "gemini-1.5-flash")
     GEMINI_1_5_PRO = ("google", "gemini-1.5-pro")

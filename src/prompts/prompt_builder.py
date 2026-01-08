@@ -1,15 +1,14 @@
 import base64
 import logging
 from pathlib import Path
-from typing import List, Dict, Any
+from typing import List
 
 from langchain_core.prompts import ChatPromptTemplate
-from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_core.messages import HumanMessage
 
 # Configura logger
 logger = logging.getLogger(__name__)
 
-# TAXONOMIA POSCOMP
 
 POSCOMP_TAXONOMY = """
 I. MATEMÁTICA:
@@ -56,11 +55,6 @@ def encode_image(image_path: str) -> str:
 def get_classifier_prompt() -> ChatPromptTemplate:
     """
     Retorna o Template do Prompt. 
-    by: Para multimodalidade dinâmica no LangChain, usamos uma construção
-    customizada dentro do 'invoke' no service, ou um template que aceita lista de mensagens.
-    
-    Aqui, retornamos a INSTRUÇÃO DO SISTEMA. A mensagem do usuário (texto+imagem)
-    será construída dinamicamente pelo método 'build_user_message' abaixo.
     """
     
     system_instruction = f"""
@@ -78,45 +72,43 @@ def get_classifier_prompt() -> ChatPromptTemplate:
     REGRAS DE SAÍDA:
     - Retorne APENAS um JSON válido.
     - O campo 'reasoning' deve explicar quais elementos (texto ou visuais) definiram a classificação.
-    - O campo 'area' deve ser EXATAMENTE um dos sub-tópicos listados acima (ex: "Banco de Dados", "Teoria dos Grafos").
+    - O campo 'area' deve ser EXATAMENTE um dos sub-tópicos listados acima.
     
     EXEMPLO DE SAÍDA JSON:
-    {{
-        "reasoning": "A questão apresenta um diagrama entidade-relacionamento (DER) e pede a normalização de tabelas. Estes são conceitos centrais de modelagem de dados.",
+    {{{{
+        "reasoning": "A questão apresenta um diagrama entidade-relacionamento (DER) e pede a normalização de tabelas.",
         "area": "Banco de Dados"
-    }}
+    }}}}
     """
     
     return ChatPromptTemplate.from_messages([
         ("system", system_instruction),
-        # O placeholder diz que o restante das mensagens virá dinamicamente
         ("placeholder", "{messages}") 
     ])
 
 def build_user_message(question_text: str, images_paths: List[str]) -> HumanMessage:
     """
     Constrói a mensagem do usuário suportando Texto + Múltiplas Imagens (Multimodal).
-    Compatível com GPT-4o e Llama 3.2 Vision.
     """
     content_payload = []
 
-    #  Adiciona o Texto da Questão
+    # Adiciona o Texto da Questão
     content_payload.append({
         "type": "text",
         "text": question_text
     })
 
-    #  Adiciona as Imagens (se houver)
-    for img_path in images_paths:
-        base64_img = encode_image(img_path)
-        if base64_img:
-            # Formato padrão para OpenAI / LangChain
-            content_payload.append({
-                "type": "image_url",
-                "image_url": {
-                    "url": f"data:image/jpeg;base64,{base64_img}"
-                }
-            })
-            logger.debug(f"Imagem anexada ao prompt: {Path(img_path).name}")
+    # Adiciona as Imagens 
+    if images_paths:
+        for img_path in images_paths:
+            base64_img = encode_image(img_path)
+            if base64_img:
+                content_payload.append({
+                    "type": "image_url",
+                    "image_url": {
+                        "url": f"data:image/jpeg;base64,{base64_img}"
+                    }
+                })
+                logger.debug(f"Imagem anexada ao prompt: {Path(img_path).name}")
 
     return HumanMessage(content=content_payload)
