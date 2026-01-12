@@ -20,7 +20,7 @@ class ClassifierService:
     # Geralmente em projetos DVC: data/raw/images ou data/images
     BASE_IMG_DIR = "data/raw/images" 
 
-    def __init__(self, model_enum: AvailableModels = AvailableModels.LLAMA_4_SCOUT_17B, temperature: float = 0.1):
+    def __init__(self, model_enum: AvailableModels = AvailableModels.GEMINI_2_5_FLASH, temperature: float = 0.1):
         self.model_name = model_enum.value[1] 
         logger.info(f"Inicializando ClassifierService com modelo: {self.model_name}")
 

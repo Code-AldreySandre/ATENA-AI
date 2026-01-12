@@ -28,8 +28,10 @@ class AvailableModels(Enum):
     LLAMA_4_SCOUT_17B = ("groq", "meta-llama/llama-4-scout-17b-16e-instruct")
     
     # --- Google Gemini ---
-    GEMINI_1_5_FLASH = ("google", "gemini-1.5-flash")
-    GEMINI_1_5_PRO = ("google", "gemini-1.5-pro")
+    GEMINI_2_5_FLASH = ("google", "gemini-2.5-flash")
+    GEMINI_2_5_PRO = ("google", "gemini-2.5-pro")
+    GEMINI_3_FLASH = ("google", "gemini-3-flash-preview") # experimental, ~instável
+
 
 class LLMProvider:
     """
