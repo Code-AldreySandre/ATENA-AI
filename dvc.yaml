@@ -12,7 +12,7 @@ stages:
         - src/services/classifier_service.py
         - src/prompts/prompt_builder.py
         # Monitora os dados de entrada específicos daquele ano
-        - data/interim/questions_json/${item}
+        - data/interim/question_json/${item}
         # Nota: Se algum ano NÃO tiver pasta de imagens, comente a linha abaixo :>
         - data/interim/images/${item}
 
@@ -20,8 +20,7 @@ stages:
       params:
         - classification.model
       
-      # Onde o arquivo final será salvo.
-      # O DVC vai rastrear esse JSON gerado.
+      # Resultados
       outs:
         - data/outputs/${item}/${classification.model}_answers.json:
-            cache: true # Salva no cache do DVC (útil para versionamento)
+            cache: true 

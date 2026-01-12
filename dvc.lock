@@ -1,0 +1,266 @@
+schema: '2.0'
+stages:
+  classify_questions@2016:
+    cmd: python src/main.py --year 2016 --model LLAMA_4_SCOUT_17B
+    deps:
+    - path: data/interim/images/2016
+      hash: md5
+      md5: fd9bf190700fa70d77b4f9014511ef8a.dir
+      size: 160828
+      nfiles: 12
+    - path: data/interim/question_json/2016
+      hash: md5
+      md5: 55fb63cf0ea654ac3ed0c7f654896745.dir
+      size: 71622
+      nfiles: 1
+    - path: src/main.py
+      hash: md5
+      md5: 9715a139d35e64a311cebc066514df87
+      size: 4135
+    - path: src/prompts/prompt_builder.py
+      hash: md5
+      md5: b0dd0411027ead197ce9288473ba4142
+      size: 3468
+    - path: src/services/classifier_service.py
+      hash: md5
+      md5: cac183846efe1e1d8376905755954e72
+      size: 4578
+    params:
+      params.yaml:
+        classification.model: LLAMA_4_SCOUT_17B
+    outs:
+    - path: data/outputs/2016/LLAMA_4_SCOUT_17B_answers.json
+      hash: md5
+      md5: a0a669b00b10b90f142fa54c8e5fd301
+      size: 132148
+  classify_questions@2017:
+    cmd: python src/main.py --year 2017 --model LLAMA_4_SCOUT_17B
+    deps:
+    - path: data/interim/images/2017
+      hash: md5
+      md5: ec16ba14cf983f3520f48ad50dd056b8.dir
+      size: 99352
+      nfiles: 7
+    - path: data/interim/question_json/2017
+      hash: md5
+      md5: 034d8b3d692459e71b8e7d5091fe5477.dir
+      size: 67153
+      nfiles: 1
+    - path: src/main.py
+      hash: md5
+      md5: 9715a139d35e64a311cebc066514df87
+      size: 4135
+    - path: src/prompts/prompt_builder.py
+      hash: md5
+      md5: b0dd0411027ead197ce9288473ba4142
+      size: 3468
+    - path: src/services/classifier_service.py
+      hash: md5
+      md5: cac183846efe1e1d8376905755954e72
+      size: 4578
+    params:
+      params.yaml:
+        classification.model: LLAMA_4_SCOUT_17B
+    outs:
+    - path: data/outputs/2017/LLAMA_4_SCOUT_17B_answers.json
+      hash: md5
+      md5: 2ebd737b35dcd88570767bb52338e075
+      size: 124929
+  classify_questions@2018:
+    cmd: python src/main.py --year 2018 --model LLAMA_4_SCOUT_17B
+    deps:
+    - path: data/interim/images/2018
+      hash: md5
+      md5: 5ba5c71ccc7be5f25bddd52fc1e3e304.dir
+      size: 222765
+      nfiles: 8
+    - path: data/interim/question_json/2018
+      hash: md5
+      md5: a3abc9e449ee68f33514a10cb172ae20.dir
+      size: 68632
+      nfiles: 1
+    - path: src/main.py
+      hash: md5
+      md5: 9715a139d35e64a311cebc066514df87
+      size: 4135
+    - path: src/prompts/prompt_builder.py
+      hash: md5
+      md5: b0dd0411027ead197ce9288473ba4142
+      size: 3468
+    - path: src/services/classifier_service.py
+      hash: md5
+      md5: cac183846efe1e1d8376905755954e72
+      size: 4578
+    params:
+      params.yaml:
+        classification.model: LLAMA_4_SCOUT_17B
+    outs:
+    - path: data/outputs/2018/LLAMA_4_SCOUT_17B_answers.json
+      hash: md5
+      md5: e25a87d3ea0143b786b4e4a34f346479
+      size: 132734
+  classify_questions@2019:
+    cmd: python src/main.py --year 2019 --model LLAMA_4_SCOUT_17B
+    deps:
+    - path: data/interim/images/2019
+      hash: md5
+      md5: 45b26fcf52e9a45800ac63ca72d7cbea.dir
+      size: 17758
+      nfiles: 4
+    - path: data/interim/question_json/2019
+      hash: md5
+      md5: 54339760d159b782c785e72b35f1c053.dir
+      size: 63571
+      nfiles: 1
+    - path: src/main.py
+      hash: md5
+      md5: 9715a139d35e64a311cebc066514df87
+      size: 4135
+    - path: src/prompts/prompt_builder.py
+      hash: md5
+      md5: b0dd0411027ead197ce9288473ba4142
+      size: 3468
+    - path: src/services/classifier_service.py
+      hash: md5
+      md5: cac183846efe1e1d8376905755954e72
+      size: 4578
+    params:
+      params.yaml:
+        classification.model: LLAMA_4_SCOUT_17B
+    outs:
+    - path: data/outputs/2019/LLAMA_4_SCOUT_17B_answers.json
+      hash: md5
+      md5: 08b156736142893c10f2f3454e7f0cd8
+      size: 145820
+  classify_questions@2022:
+    cmd: python src/main.py --year 2022 --model LLAMA_4_SCOUT_17B
+    deps:
+    - path: data/interim/images/2022
+      hash: md5
+      md5: cccc68cf59e7cd1154a545dddb788742.dir
+      size: 29340
+      nfiles: 7
+    - path: data/interim/question_json/2022
+      hash: md5
+      md5: 71f226dd4fd18e8c9b82d125d5c8f411.dir
+      size: 63527
+      nfiles: 1
+    - path: src/main.py
+      hash: md5
+      md5: 9715a139d35e64a311cebc066514df87
+      size: 4135
+    - path: src/prompts/prompt_builder.py
+      hash: md5
+      md5: b0dd0411027ead197ce9288473ba4142
+      size: 3468
+    - path: src/services/classifier_service.py
+      hash: md5
+      md5: cac183846efe1e1d8376905755954e72
+      size: 4578
+    params:
+      params.yaml:
+        classification.model: LLAMA_4_SCOUT_17B
+    outs:
+    - path: data/outputs/2022/LLAMA_4_SCOUT_17B_answers.json
+      hash: md5
+      md5: 0acaf62a42e6060d902ed23033d8ab9c
+      size: 116888
+  classify_questions@2023:
+    cmd: python src/main.py --year 2023 --model LLAMA_4_SCOUT_17B
+    deps:
+    - path: data/interim/images/2023
+      hash: md5
+      md5: d4f894aaf5f870358009ae3049fa6f3f.dir
+      size: 30727
+      nfiles: 4
+    - path: data/interim/question_json/2023
+      hash: md5
+      md5: 8014108f4aacce33ed01e0de736308e0.dir
+      size: 73201
+      nfiles: 1
+    - path: src/main.py
+      hash: md5
+      md5: 9715a139d35e64a311cebc066514df87
+      size: 4135
+    - path: src/prompts/prompt_builder.py
+      hash: md5
+      md5: b0dd0411027ead197ce9288473ba4142
+      size: 3468
+    - path: src/services/classifier_service.py
+      hash: md5
+      md5: cac183846efe1e1d8376905755954e72
+      size: 4578
+    params:
+      params.yaml:
+        classification.model: LLAMA_4_SCOUT_17B
+    outs:
+    - path: data/outputs/2023/LLAMA_4_SCOUT_17B_answers.json
+      hash: md5
+      md5: c2fec7126d9cb04409f00434f67f769d
+      size: 135233
+  classify_questions@2024:
+    cmd: python src/main.py --year 2024 --model LLAMA_4_SCOUT_17B
+    deps:
+    - path: data/interim/images/2024
+      hash: md5
+      md5: 6ff74754bf08132306d5522a392f9ad9.dir
+      size: 44579
+      nfiles: 3
+    - path: data/interim/question_json/2024
+      hash: md5
+      md5: 2c688f2f7e1906b6f736f777b2298982.dir
+      size: 68040
+      nfiles: 1
+    - path: src/main.py
+      hash: md5
+      md5: 9715a139d35e64a311cebc066514df87
+      size: 4135
+    - path: src/prompts/prompt_builder.py
+      hash: md5
+      md5: b0dd0411027ead197ce9288473ba4142
+      size: 3468
+    - path: src/services/classifier_service.py
+      hash: md5
+      md5: cac183846efe1e1d8376905755954e72
+      size: 4578
+    params:
+      params.yaml:
+        classification.model: LLAMA_4_SCOUT_17B
+    outs:
+    - path: data/outputs/2024/LLAMA_4_SCOUT_17B_answers.json
+      hash: md5
+      md5: f4bd9491a68fcf3d88723d042cc79a6d
+      size: 140438
+  classify_questions@2025:
+    cmd: python src/main.py --year 2025 --model LLAMA_4_SCOUT_17B
+    deps:
+    - path: data/interim/images/2025
+      hash: md5
+      md5: 0fd596113de17690e4d8ef0aca7c7453.dir
+      size: 97718
+      nfiles: 3
+    - path: data/interim/question_json/2025
+      hash: md5
+      md5: 407babaf43b6f6491955cc30a1d7b51b.dir
+      size: 71851
+      nfiles: 1
+    - path: src/main.py
+      hash: md5
+      md5: 9715a139d35e64a311cebc066514df87
+      size: 4135
+    - path: src/prompts/prompt_builder.py
+      hash: md5
+      md5: b0dd0411027ead197ce9288473ba4142
+      size: 3468
+    - path: src/services/classifier_service.py
+      hash: md5
+      md5: cac183846efe1e1d8376905755954e72
+      size: 4578
+    params:
+      params.yaml:
+        classification.model: LLAMA_4_SCOUT_17B
+    outs:
+    - path: data/outputs/2025/LLAMA_4_SCOUT_17B_answers.json
+      hash: md5
+      md5: 415816341ab181280e03cf50b7c7c737
+      size: 122961

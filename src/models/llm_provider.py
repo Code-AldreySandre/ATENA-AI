@@ -25,9 +25,7 @@ class AvailableModels(Enum):
     DEEPSEEK_CODER = ("deepseek", "deepseek-coder")
 
     # --- Meta Llama (Via Groq) ---
-    LLAMA_3_2_11B_VISION = ("groq", "llama-3.2-11b-vision-preview")
-    LLAMA_3_70B = ("groq", "llama-3.3-70b-versatile") 
-    LLAMA_3_8B = ("groq", "llama-3.1-8b-instant")
+    LLAMA_4_SCOUT_17B = ("groq", "meta-llama/llama-4-scout-17b-16e-instruct")
     
     # --- Google Gemini ---
     GEMINI_1_5_FLASH = ("google", "gemini-1.5-flash")
@@ -42,7 +40,7 @@ class LLMProvider:
     @staticmethod
     def get_model(
         model_enum: AvailableModels,
-        temperature: float = 0.0, 
+        temperature: float = 0.1, 
         max_tokens: int = 2000
     ) -> BaseChatModel:
         
