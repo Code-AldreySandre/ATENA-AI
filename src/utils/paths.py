@@ -10,7 +10,7 @@ INTERIM_DIR = DATA_DIR / "interim"
 OUTPUTS_DIR = DATA_DIR / "outputs"
 
 # Define subpastas específicas
-QUESTIONS_DIR = INTERIM_DIR / "questions_json"
+QUESTIONS_DIR = INTERIM_DIR / "question_json"
 IMAGES_DIR = INTERIM_DIR / "images"
 
 def make_dir(path: Path):
