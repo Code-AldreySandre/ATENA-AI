@@ -1,7 +1,7 @@
 schema: '2.0'
 stages:
   classify_questions@2016:
-    cmd: python src/main.py --year 2016 --model GEMINI_2_5_FLASH
+    cmd: python src/main.py --year 2016 --model GEMINI_2_5_PRO
     deps:
     - path: data/interim/images/2016
       hash: md5
@@ -15,8 +15,8 @@ stages:
       nfiles: 1
     - path: src/main.py
       hash: md5
-      md5: 62f0f268bc914aad77d38b7313cb266f
-      size: 4134
+      md5: 58c28452c75af24f2c03186d4f747525
+      size: 4132
     - path: src/prompts/prompt_builder.py
       hash: md5
       md5: b0dd0411027ead197ce9288473ba4142
@@ -27,14 +27,14 @@ stages:
       size: 4577
     params:
       params.yaml:
-        classification.model: GEMINI_2_5_FLASH
+        classification.model: GEMINI_2_5_PRO
     outs:
-    - path: data/outputs/2016/GEMINI_2_5_FLASH_answers.json
+    - path: data/outputs/2016/GEMINI_2_5_PRO_answers.json
       hash: md5
-      md5: c215a6c67f9a2b013aa26e9fb85a4b7f
-      size: 111014
+      md5: d1e1ef0aad7d6ca69babd92d15ac0640
+      size: 105562
   classify_questions@2017:
-    cmd: python src/main.py --year 2017 --model GEMINI_2_5_FLASH
+    cmd: python src/main.py --year 2017 --model GEMINI_2_5_PRO
     deps:
     - path: data/interim/images/2017
       hash: md5
@@ -48,8 +48,8 @@ stages:
       nfiles: 1
     - path: src/main.py
       hash: md5
-      md5: 62f0f268bc914aad77d38b7313cb266f
-      size: 4134
+      md5: 58c28452c75af24f2c03186d4f747525
+      size: 4132
     - path: src/prompts/prompt_builder.py
       hash: md5
       md5: b0dd0411027ead197ce9288473ba4142
@@ -60,14 +60,14 @@ stages:
       size: 4577
     params:
       params.yaml:
-        classification.model: GEMINI_2_5_FLASH
+        classification.model: GEMINI_2_5_PRO
     outs:
-    - path: data/outputs/2017/GEMINI_2_5_FLASH_answers.json
+    - path: data/outputs/2017/GEMINI_2_5_PRO_answers.json
       hash: md5
-      md5: 77a82559dac369d2c92186e93c044499
-      size: 101407
+      md5: f0084a2921f422ce51dab33ef385e537
+      size: 100540
   classify_questions@2018:
-    cmd: python src/main.py --year 2018 --model GEMINI_2_5_FLASH
+    cmd: python src/main.py --year 2018 --model GEMINI_2_5_PRO
     deps:
     - path: data/interim/images/2018
       hash: md5
@@ -81,8 +81,8 @@ stages:
       nfiles: 1
     - path: src/main.py
       hash: md5
-      md5: 62f0f268bc914aad77d38b7313cb266f
-      size: 4134
+      md5: 58c28452c75af24f2c03186d4f747525
+      size: 4132
     - path: src/prompts/prompt_builder.py
       hash: md5
       md5: b0dd0411027ead197ce9288473ba4142
@@ -93,14 +93,14 @@ stages:
       size: 4577
     params:
       params.yaml:
-        classification.model: GEMINI_2_5_FLASH
+        classification.model: GEMINI_2_5_PRO
     outs:
-    - path: data/outputs/2018/GEMINI_2_5_FLASH_answers.json
+    - path: data/outputs/2018/GEMINI_2_5_PRO_answers.json
       hash: md5
-      md5: 24ff6969784d4fd9459ef5985b9ec247
-      size: 103430
+      md5: 0ff7d0629bb329ebed58aeb31c201fff
+      size: 104916
   classify_questions@2019:
-    cmd: python src/main.py --year 2019 --model GEMINI_2_5_FLASH
+    cmd: python src/main.py --year 2019 --model GEMINI_2_5_PRO
     deps:
     - path: data/interim/images/2019
       hash: md5
@@ -114,8 +114,8 @@ stages:
       nfiles: 1
     - path: src/main.py
       hash: md5
-      md5: 62f0f268bc914aad77d38b7313cb266f
-      size: 4134
+      md5: 58c28452c75af24f2c03186d4f747525
+      size: 4132
     - path: src/prompts/prompt_builder.py
       hash: md5
       md5: b0dd0411027ead197ce9288473ba4142
@@ -126,14 +126,14 @@ stages:
       size: 4577
     params:
       params.yaml:
-        classification.model: GEMINI_2_5_FLASH
+        classification.model: GEMINI_2_5_PRO
     outs:
-    - path: data/outputs/2019/GEMINI_2_5_FLASH_answers.json
+    - path: data/outputs/2019/GEMINI_2_5_PRO_answers.json
       hash: md5
-      md5: 2697c76dd35f704263a7927de5c26ef2
+      md5: 2dcc78be04d599c80a6a4cdf0f968217
       size: 97185
   classify_questions@2022:
-    cmd: python src/main.py --year 2022 --model GEMINI_2_5_FLASH
+    cmd: python src/main.py --year 2022 --model GEMINI_2_5_PRO
     deps:
     - path: data/interim/images/2022
       hash: md5
@@ -147,8 +147,8 @@ stages:
       nfiles: 1
     - path: src/main.py
       hash: md5
-      md5: 62f0f268bc914aad77d38b7313cb266f
-      size: 4134
+      md5: 58c28452c75af24f2c03186d4f747525
+      size: 4132
     - path: src/prompts/prompt_builder.py
       hash: md5
       md5: b0dd0411027ead197ce9288473ba4142
@@ -159,14 +159,14 @@ stages:
       size: 4577
     params:
       params.yaml:
-        classification.model: GEMINI_2_5_FLASH
+        classification.model: GEMINI_2_5_PRO
     outs:
-    - path: data/outputs/2022/GEMINI_2_5_FLASH_answers.json
+    - path: data/outputs/2022/GEMINI_2_5_PRO_answers.json
       hash: md5
-      md5: e7b216b360ac52085c6d77eb98c883f2
-      size: 98937
+      md5: c1c142ce4e39fa63a302063fe2be3b38
+      size: 98231
   classify_questions@2023:
-    cmd: python src/main.py --year 2023 --model GEMINI_2_5_FLASH
+    cmd: python src/main.py --year 2023 --model GEMINI_2_5_PRO
     deps:
     - path: data/interim/images/2023
       hash: md5
@@ -180,8 +180,8 @@ stages:
       nfiles: 1
     - path: src/main.py
       hash: md5
-      md5: 62f0f268bc914aad77d38b7313cb266f
-      size: 4134
+      md5: 58c28452c75af24f2c03186d4f747525
+      size: 4132
     - path: src/prompts/prompt_builder.py
       hash: md5
       md5: b0dd0411027ead197ce9288473ba4142
@@ -192,14 +192,14 @@ stages:
       size: 4577
     params:
       params.yaml:
-        classification.model: GEMINI_2_5_FLASH
+        classification.model: GEMINI_2_5_PRO
     outs:
-    - path: data/outputs/2023/GEMINI_2_5_FLASH_answers.json
+    - path: data/outputs/2023/GEMINI_2_5_PRO_answers.json
       hash: md5
-      md5: a0b6e9f70f31f776596d4a9a6caac2ee
-      size: 106963
+      md5: 174822a0c98c0af43b8c0738532bd8fb
+      size: 105639
   classify_questions@2024:
-    cmd: python src/main.py --year 2024 --model GEMINI_2_5_FLASH
+    cmd: python src/main.py --year 2024 --model GEMINI_2_5_PRO
     deps:
     - path: data/interim/images/2024
       hash: md5
@@ -213,8 +213,8 @@ stages:
       nfiles: 1
     - path: src/main.py
       hash: md5
-      md5: 62f0f268bc914aad77d38b7313cb266f
-      size: 4134
+      md5: 58c28452c75af24f2c03186d4f747525
+      size: 4132
     - path: src/prompts/prompt_builder.py
       hash: md5
       md5: b0dd0411027ead197ce9288473ba4142
@@ -225,14 +225,14 @@ stages:
       size: 4577
     params:
       params.yaml:
-        classification.model: GEMINI_2_5_FLASH
+        classification.model: GEMINI_2_5_PRO
     outs:
-    - path: data/outputs/2024/GEMINI_2_5_FLASH_answers.json
+    - path: data/outputs/2024/GEMINI_2_5_PRO_answers.json
       hash: md5
-      md5: 7fd5019cb46f44a71c16fd4c9bf1df77
-      size: 102474
+      md5: 31562740a48d6e2de06d55b0db84472d
+      size: 100448
   classify_questions@2025:
-    cmd: python src/main.py --year 2025 --model GEMINI_2_5_FLASH
+    cmd: python src/main.py --year 2025 --model GEMINI_2_5_PRO
     deps:
     - path: data/interim/images/2025
       hash: md5
@@ -246,8 +246,8 @@ stages:
       nfiles: 1
     - path: src/main.py
       hash: md5
-      md5: 62f0f268bc914aad77d38b7313cb266f
-      size: 4134
+      md5: 58c28452c75af24f2c03186d4f747525
+      size: 4132
     - path: src/prompts/prompt_builder.py
       hash: md5
       md5: b0dd0411027ead197ce9288473ba4142
@@ -258,9 +258,9 @@ stages:
       size: 4577
     params:
       params.yaml:
-        classification.model: GEMINI_2_5_FLASH
+        classification.model: GEMINI_2_5_PRO
     outs:
-    - path: data/outputs/2025/GEMINI_2_5_FLASH_answers.json
+    - path: data/outputs/2025/GEMINI_2_5_PRO_answers.json
       hash: md5
-      md5: 777067c3beb4e02ba5e0b52937c553ab
-      size: 106393
+      md5: 523478976c4e76b63dddf9aa6aa8b1d7
+      size: 104079

@@ -1,6 +1,5 @@
 [core]
-    remote = gdrive_remote
-['remote "gdrive_remote"']
-    url = gdrive://10KiUdkkp5Jp6ZHhFj9kjKyLiIkZT5iBb
-    gdrive_use_service_account = true
-    gdrive_acknowledge_abuse = true
+    remote = origin
+['remote "origin"']
+    url = s3://dvc
+    endpointurl = https://dagshub.com/Code-AldreySandre/Poscomp-Classifier.s3
