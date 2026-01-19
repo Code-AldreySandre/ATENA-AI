@@ -1,7 +1,7 @@
 schema: '2.0'
 stages:
   classify_questions@2016:
-    cmd: python src/main.py --year 2016 --model GEMINI_2_5_PRO
+    cmd: python src/main.py --year 2016 --model GPT_4O
     deps:
     - path: data/interim/images/2016
       hash: md5
@@ -15,26 +15,26 @@ stages:
       nfiles: 1
     - path: src/main.py
       hash: md5
-      md5: 58c28452c75af24f2c03186d4f747525
-      size: 4132
+      md5: 472113bdc8ad27404de9ce2e2753ccad
+      size: 4026
     - path: src/prompts/prompt_builder.py
       hash: md5
       md5: b0dd0411027ead197ce9288473ba4142
       size: 3468
     - path: src/services/classifier_service.py
       hash: md5
-      md5: d23aa97db751e1b9cd234f24127e0ac8
-      size: 4577
+      md5: 983e5aff660e33b4368883e64b624d58
+      size: 4567
     params:
       params.yaml:
-        classification.model: GEMINI_2_5_PRO
+        classification.model: GPT_4O
     outs:
-    - path: data/outputs/2016/GEMINI_2_5_PRO_answers.json
+    - path: data/outputs/2016/GPT_4O_answers.json
       hash: md5
-      md5: d1e1ef0aad7d6ca69babd92d15ac0640
-      size: 105562
+      md5: 6b4d0bff64b5f148e23d604b81de877c
+      size: 100712
   classify_questions@2017:
-    cmd: python src/main.py --year 2017 --model GEMINI_2_5_PRO
+    cmd: python src/main.py --year 2017 --model GPT_4O
     deps:
     - path: data/interim/images/2017
       hash: md5
@@ -48,26 +48,26 @@ stages:
       nfiles: 1
     - path: src/main.py
       hash: md5
-      md5: 58c28452c75af24f2c03186d4f747525
-      size: 4132
+      md5: 472113bdc8ad27404de9ce2e2753ccad
+      size: 4026
     - path: src/prompts/prompt_builder.py
       hash: md5
       md5: b0dd0411027ead197ce9288473ba4142
       size: 3468
     - path: src/services/classifier_service.py
       hash: md5
-      md5: d23aa97db751e1b9cd234f24127e0ac8
-      size: 4577
+      md5: 983e5aff660e33b4368883e64b624d58
+      size: 4567
     params:
       params.yaml:
-        classification.model: GEMINI_2_5_PRO
+        classification.model: GPT_4O
     outs:
-    - path: data/outputs/2017/GEMINI_2_5_PRO_answers.json
+    - path: data/outputs/2017/GPT_4O_answers.json
       hash: md5
-      md5: f0084a2921f422ce51dab33ef385e537
-      size: 100540
+      md5: 8ebf769eb51ee102051fd730fd31cdd2
+      size: 94281
   classify_questions@2018:
-    cmd: python src/main.py --year 2018 --model GEMINI_2_5_PRO
+    cmd: python src/main.py --year 2018 --model GPT_4O
     deps:
     - path: data/interim/images/2018
       hash: md5
@@ -81,26 +81,26 @@ stages:
       nfiles: 1
     - path: src/main.py
       hash: md5
-      md5: 58c28452c75af24f2c03186d4f747525
-      size: 4132
+      md5: 472113bdc8ad27404de9ce2e2753ccad
+      size: 4026
     - path: src/prompts/prompt_builder.py
       hash: md5
       md5: b0dd0411027ead197ce9288473ba4142
       size: 3468
     - path: src/services/classifier_service.py
       hash: md5
-      md5: d23aa97db751e1b9cd234f24127e0ac8
-      size: 4577
+      md5: 983e5aff660e33b4368883e64b624d58
+      size: 4567
     params:
       params.yaml:
-        classification.model: GEMINI_2_5_PRO
+        classification.model: GPT_4O
     outs:
-    - path: data/outputs/2018/GEMINI_2_5_PRO_answers.json
+    - path: data/outputs/2018/GPT_4O_answers.json
       hash: md5
-      md5: 0ff7d0629bb329ebed58aeb31c201fff
-      size: 104916
+      md5: 09e9b2e11be2dfdfe5d06e1d2598abd4
+      size: 99739
   classify_questions@2019:
-    cmd: python src/main.py --year 2019 --model GEMINI_2_5_PRO
+    cmd: python src/main.py --year 2019 --model GPT_4O
     deps:
     - path: data/interim/images/2019
       hash: md5
@@ -114,26 +114,26 @@ stages:
       nfiles: 1
     - path: src/main.py
       hash: md5
-      md5: 58c28452c75af24f2c03186d4f747525
-      size: 4132
+      md5: 472113bdc8ad27404de9ce2e2753ccad
+      size: 4026
     - path: src/prompts/prompt_builder.py
       hash: md5
       md5: b0dd0411027ead197ce9288473ba4142
       size: 3468
     - path: src/services/classifier_service.py
       hash: md5
-      md5: d23aa97db751e1b9cd234f24127e0ac8
-      size: 4577
+      md5: 983e5aff660e33b4368883e64b624d58
+      size: 4567
     params:
       params.yaml:
-        classification.model: GEMINI_2_5_PRO
+        classification.model: GPT_4O
     outs:
-    - path: data/outputs/2019/GEMINI_2_5_PRO_answers.json
+    - path: data/outputs/2019/GPT_4O_answers.json
       hash: md5
-      md5: 2dcc78be04d599c80a6a4cdf0f968217
-      size: 97185
+      md5: 1858bc686d7334fe815a403f105da4cc
+      size: 91834
   classify_questions@2022:
-    cmd: python src/main.py --year 2022 --model GEMINI_2_5_PRO
+    cmd: python src/main.py --year 2022 --model GPT_4O
     deps:
     - path: data/interim/images/2022
       hash: md5
@@ -147,26 +147,26 @@ stages:
       nfiles: 1
     - path: src/main.py
       hash: md5
-      md5: 58c28452c75af24f2c03186d4f747525
-      size: 4132
+      md5: 472113bdc8ad27404de9ce2e2753ccad
+      size: 4026
     - path: src/prompts/prompt_builder.py
       hash: md5
       md5: b0dd0411027ead197ce9288473ba4142
       size: 3468
     - path: src/services/classifier_service.py
       hash: md5
-      md5: d23aa97db751e1b9cd234f24127e0ac8
-      size: 4577
+      md5: 983e5aff660e33b4368883e64b624d58
+      size: 4567
     params:
       params.yaml:
-        classification.model: GEMINI_2_5_PRO
+        classification.model: GPT_4O
     outs:
-    - path: data/outputs/2022/GEMINI_2_5_PRO_answers.json
+    - path: data/outputs/2022/GPT_4O_answers.json
       hash: md5
-      md5: c1c142ce4e39fa63a302063fe2be3b38
-      size: 98231
+      md5: d070014896a5b4cd7a69c3a5a31af106
+      size: 92644
   classify_questions@2023:
-    cmd: python src/main.py --year 2023 --model GEMINI_2_5_PRO
+    cmd: python src/main.py --year 2023 --model GPT_4O
     deps:
     - path: data/interim/images/2023
       hash: md5
@@ -180,26 +180,26 @@ stages:
       nfiles: 1
     - path: src/main.py
       hash: md5
-      md5: 58c28452c75af24f2c03186d4f747525
-      size: 4132
+      md5: 472113bdc8ad27404de9ce2e2753ccad
+      size: 4026
     - path: src/prompts/prompt_builder.py
       hash: md5
       md5: b0dd0411027ead197ce9288473ba4142
       size: 3468
     - path: src/services/classifier_service.py
       hash: md5
-      md5: d23aa97db751e1b9cd234f24127e0ac8
-      size: 4577
+      md5: 983e5aff660e33b4368883e64b624d58
+      size: 4567
     params:
       params.yaml:
-        classification.model: GEMINI_2_5_PRO
+        classification.model: GPT_4O
     outs:
-    - path: data/outputs/2023/GEMINI_2_5_PRO_answers.json
+    - path: data/outputs/2023/GPT_4O_answers.json
       hash: md5
-      md5: 174822a0c98c0af43b8c0738532bd8fb
-      size: 105639
+      md5: 93924effb4e927541da7809b01f91aec
+      size: 101717
   classify_questions@2024:
-    cmd: python src/main.py --year 2024 --model GEMINI_2_5_PRO
+    cmd: python src/main.py --year 2024 --model GPT_4O
     deps:
     - path: data/interim/images/2024
       hash: md5
@@ -213,26 +213,26 @@ stages:
       nfiles: 1
     - path: src/main.py
       hash: md5
-      md5: 58c28452c75af24f2c03186d4f747525
-      size: 4132
+      md5: 472113bdc8ad27404de9ce2e2753ccad
+      size: 4026
     - path: src/prompts/prompt_builder.py
       hash: md5
       md5: b0dd0411027ead197ce9288473ba4142
       size: 3468
     - path: src/services/classifier_service.py
       hash: md5
-      md5: d23aa97db751e1b9cd234f24127e0ac8
-      size: 4577
+      md5: 983e5aff660e33b4368883e64b624d58
+      size: 4567
     params:
       params.yaml:
-        classification.model: GEMINI_2_5_PRO
+        classification.model: GPT_4O
     outs:
-    - path: data/outputs/2024/GEMINI_2_5_PRO_answers.json
+    - path: data/outputs/2024/GPT_4O_answers.json
       hash: md5
-      md5: 31562740a48d6e2de06d55b0db84472d
-      size: 100448
+      md5: a8b45d0f2f3fc1e7df8e2164fce484f6
+      size: 95079
   classify_questions@2025:
-    cmd: python src/main.py --year 2025 --model GEMINI_2_5_PRO
+    cmd: python src/main.py --year 2025 --model GPT_4O
     deps:
     - path: data/interim/images/2025
       hash: md5
@@ -246,21 +246,21 @@ stages:
       nfiles: 1
     - path: src/main.py
       hash: md5
-      md5: 58c28452c75af24f2c03186d4f747525
-      size: 4132
+      md5: 472113bdc8ad27404de9ce2e2753ccad
+      size: 4026
     - path: src/prompts/prompt_builder.py
       hash: md5
       md5: b0dd0411027ead197ce9288473ba4142
       size: 3468
     - path: src/services/classifier_service.py
       hash: md5
-      md5: d23aa97db751e1b9cd234f24127e0ac8
-      size: 4577
+      md5: 983e5aff660e33b4368883e64b624d58
+      size: 4567
     params:
       params.yaml:
-        classification.model: GEMINI_2_5_PRO
+        classification.model: GPT_4O
     outs:
-    - path: data/outputs/2025/GEMINI_2_5_PRO_answers.json
+    - path: data/outputs/2025/GPT_4O_answers.json
       hash: md5
-      md5: 523478976c4e76b63dddf9aa6aa8b1d7
-      size: 104079
+      md5: 58c723334d03d4e1eeb0b176a0e595fb
+      size: 99998

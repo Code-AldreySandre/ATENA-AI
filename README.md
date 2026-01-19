@@ -1,78 +1,65 @@
-# Extrator e Classificador de Provas POSCOMP
+#  Classificador de Questões POSCOMP com LLMs 
+
+![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)
+![DVC](https://img.shields.io/badge/DVC-Data%20Version%20Control-9cf?logo=dvc)
+![DagsHub](https://img.shields.io/badge/Storage-DagsHub-black?logo=dagshub)
+![Gemini](https://img.shields.io/badge/Model-Gemini%202.5%20Flash-4285F4?logo=google)
+![OpenAI]()
+![Llama]()
 
 ## Descrição do Projeto
-Este projeto tem como objetivo principal desenvolver um classificador automatizado para questões do Exame Nacional para Ingresso na Pós-Graduação em Computação (POSCOMP). O projeto se inicia com a criação de um extrator robusto, que é a primeira e mais crucial etapa para a criação de um conjunto de dados estruturado e de alta qualidade.
+Este projeto implementa um pipeline de **IA** para classificação das questões do exame POSCOMP (Exame Nacional para Ingresso na Pós-Graduação em Computação). 
 
-O extrator, que é o foco da fase atual de desenvolvimento, utiliza uma nova abordagem baseada em análise de layout por coordenadas para superar as limitações de métodos textuais. Ele é capaz de identificar e correlacionar corretamente elementos complexos como texto, imagens e tabelas, gerando um dataset limpo no formato JSON.
+O sistema utiliza **Large Language Models (LLMs)** multimodais de última geração para processar tanto texto quanto imagens (diagramas, gráficos UML, circuitos), garantindo alta precisão na análise.
 
-O dataset resultante servirá como a base para o treinamento do modelo de Machine Learning, que será o coração do sistema de classificação.
+## Arquitetura 
+
+## Modelos aplicados
+A configuração é feita via `params.yaml`. Atualmente suportando:
+
+| Provider | Modelo | Especialidade | Status |
+| :--- | :--- | :--- | :--- |
+| **Google** | `GEMINI_2_5_FLASH` | **Velocidade & Visão (Recomendado)** | ✅ Ativo |
+| **Google** | `GEMINI_1_5_PRO` | Raciocínio Complexo | ✅ Ativo |
+| **Groq** | `LLAMA_4_SCOUT_17B` | Visão & Eficiência | ✅ Ativo |
+| **OpenAI** | `GPT_4O` | Benchmark (Referência) | ✅ Ativo |
+| **DeepSeek** | `DEEPSEEK_V3` | Coding & Lógica | ✅ Ativo |
+
+---
 
 ## Estrutura de Diretórios
 A estrutura do projeto segue a arquitetura de MLOps, garantindo a rastreabilidade e a reprodutibilidade dos dados, códigos e modelos.
 
 ```bash
-Classificador_Poscomp/
+Poscomp-Classifier/
 ├── data/
-│   ├── raw/                  # Contém os arquivos originais e brutos, como os PDFs das provas.
-│   │   └── Provas-POSCOMP-master/
-│   ├── processed/            # Dados limpos e prontos para o treinamento do modelo.
-│   └── extracted_json/       # Dados intermediários extraídos pelo extrator.
-│
-├── src/                      # Código-fonte principal do projeto.
-│   ├── classificador_poscomp/
-│   │   ├── data_extraction/  # Lógica para extrair dados dos PDFs.
-│   │   ├── data_processing/  # Lógica para pré-processamento dos dados.
-│   │   └── models/           # **Onde o código do Classificador será alocado.**
-│
-├── notebooks/                # Jupyter Notebooks para experimentação e exploração de dados.
-├── tests/                    # Testes automatizados.
-├── models/                   # Modelos de Machine Learning treinados e versionados pelo DVC.
-├── .gitignore                # Arquivos a serem ignorados pelo Git.
-├── README.md                 # Documentação principal do projeto.
-├── pyproject.toml            # Configuração de dependências com Poetry.
-└── poetry.lock               # Versões exatas das dependências instaladas.
+│   ├── raw/             # PDFs originais
+│   └── outputs/         # JSONs gerados pelos modelos (Versionado pelo DVC)
+├── src/
+│   ├── models/          # Lógica dos LLMs (Provider/Factory)
+│   ├── services/        # Regras de negócio
+│   └── main.py          # Ponto de entrada
+├── dvc.yaml             # Definição do Pipeline
+├── params.yaml          # Configuração dos experimentos
+└── pyproject.toml       # Dependências
 ```
 
-## Tecnologias e Ferramentas
-- Python 3.9+: Linguagem de programação principal.
+## Configuração e Intalação
 
-- Poetry: Gerenciador de dependências e ambientes virtuais.
+### 1. Pré-requisitos
+* Python 3.10+
+* [Poetry](https://python-poetry.org/) (Gerenciador de dependências)
+* Git
 
-- DVC (Data Version Control): Ferramenta para versionamento e gerenciamento de grandes conjuntos de dados e modelos.
+### 2. Instalação
+```bash
+# Clone o repositório
+git clone [https://github.com/Code-AldreySandre/Poscomp-Classifier.git](https://github.com/Code-AldreySandre/Poscomp-Classifier.git)
+cd Poscomp-Classifier
 
-- Git / GitHub: Sistema de controle de versão.
-
-- pdfplumber: Biblioteca para extração de dados de PDFs com base em coordenadas.
-
-- TensorFlow: Biblioteca de Machine Learning para a construção do classificador.
-
-- Scikit-learn: Biblioteca de Machine Learning pra construção de modelos de classificação.
-
-## Instalação e Configuração
-Para configurar o ambiente de desenvolvimento, siga os passos abaixo:
-
-
-1. Clone o repositório em sua máquina local:
-```
- git clone https://github.com/Code-AldreySandre/Poscomp-Classifier.git
-cd Classificador_Poscomp
-```
-
-2. Instale as dependências do projeto usando Poetry:
-```
+# Instale as dependências
 poetry install
 ```
-
-3. Ative o ambiente virtual criado pelo Poetry:
-```
-poetry shell
-```
-
-4.Inicialize o DVC no projeto para começar a versionar os dados:
-```
-dvc init
-```
-
 
 ## Colaboradores
 

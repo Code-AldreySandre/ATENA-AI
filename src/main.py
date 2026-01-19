@@ -6,8 +6,7 @@ import mlflow
 import dagshub
 from pathlib import Path
 
-# --- CORREÇÃO CRÍTICA ---
-# O ajuste do path deve vir ANTES de importar qualquer módulo 'src'
+
 sys.path.append(str(Path(__file__).parent.parent))
 
 # Agora sim podemos importar do src sem erro
@@ -96,7 +95,7 @@ def run_experiment(year: int, model_key: str):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Pipeline de Classificação POSCOMP")
     parser.add_argument("--year", type=int, required=True, help="Ano da prova (ex: 2016)")
-    parser.add_argument("--model", type=str, default="GEMINI_3_FLASH", 
+    parser.add_argument("--model", type=str, default="GPT_4O", 
                         choices=[m.name for m in AvailableModels], 
                         help="Modelo a ser utilizado")
 

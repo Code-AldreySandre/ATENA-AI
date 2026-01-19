@@ -1,7 +1,7 @@
 classification:
   # Modelo escolhido (deve bater com o Enum do AvailableModels no Python)
   # LLAMA_3_70B, GPT_4O, DEEPSEEK_V3, GEMINI_1_5_FLASH
-  model: "GEMINI_3_FLASH"
+  model: "GPT_4O"
   # Lista de anos que serão processados no loop do DVC
   years:
     - 2016

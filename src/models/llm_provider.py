@@ -17,8 +17,7 @@ class AvailableModels(Enum):
 
     # --- Open AI ---
     GPT_4O = ("openai", "gpt-4o") 
-    GPT_4_TURBO = ("openai", "gpt-4-turbo")
-    GPT_3_5_TURBO = ("openai", "gpt-3.5-turbo")
+    GPT_4O_MINI = ("openai", "gpt-4o-mini")
 
     # --- DeepSeek  ---
     DEEPSEEK_V3 = ("deepseek", "deepseek-chat")
