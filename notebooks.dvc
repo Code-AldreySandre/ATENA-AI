@@ -1,0 +1,6 @@
+outs:
+- md5: 6de4476f26ff4bac40e0547d084114ce.dir
+  size: 1757194
+  nfiles: 1
+  hash: md5
+  path: notebooks
