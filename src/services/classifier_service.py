@@ -20,7 +20,7 @@ class ClassifierService:
     # Geralmente em projetos DVC: data/raw/images ou data/images
     BASE_IMG_DIR = "data/raw/images" 
 
-    def __init__(self, model_enum: AvailableModels = AvailableModels.GPT_4O, temperature: float = 0.1):
+    def __init__(self, model_enum: AvailableModels = AvailableModels.DEEPSEEK_CODER, temperature: float = 0.1):
         self.model_name = model_enum.value[1] 
         logger.info(f"Inicializando ClassifierService com modelo: {self.model_name}")
 
@@ -56,10 +56,10 @@ class ClassifierService:
         logger.debug(f"Processando questão {q_num}...")
         
         try:
-            # 1. Formata texto
+            # Formata texto
             text_input = self._format_question_text(question)
             
-            # 2. Resolve caminhos das imagens (Correção do FileNotFoundError)
+            # Resolve caminhos das imagens (Correção do FileNotFoundError)
             raw_img_names = question.get("images", [])
             img_paths = []
             

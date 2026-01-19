@@ -1,7 +1,7 @@
 schema: '2.0'
 stages:
   classify_questions@2016:
-    cmd: python src/main.py --year 2016 --model GPT_4O
+    cmd: python src/main.py --year 2016 --model GPT_4O_MINI
     deps:
     - path: data/interim/images/2016
       hash: md5
@@ -15,26 +15,26 @@ stages:
       nfiles: 1
     - path: src/main.py
       hash: md5
-      md5: 472113bdc8ad27404de9ce2e2753ccad
-      size: 4026
+      md5: 81cd5b6cd2d3f34d8d5f3762bd831802
+      size: 4031
     - path: src/prompts/prompt_builder.py
       hash: md5
       md5: b0dd0411027ead197ce9288473ba4142
       size: 3468
     - path: src/services/classifier_service.py
       hash: md5
-      md5: 983e5aff660e33b4368883e64b624d58
-      size: 4567
+      md5: f2bddb7cdd6027b462a165ba8c872866
+      size: 4572
     params:
       params.yaml:
-        classification.model: GPT_4O
+        classification.model: GPT_4O_MINI
     outs:
-    - path: data/outputs/2016/GPT_4O_answers.json
+    - path: data/outputs/2016/GPT_4O_MINI_answers.json
       hash: md5
-      md5: 6b4d0bff64b5f148e23d604b81de877c
-      size: 100712
+      md5: 1a8cf9a7b5a02900a975a1ceff333749
+      size: 98342
   classify_questions@2017:
-    cmd: python src/main.py --year 2017 --model GPT_4O
+    cmd: python src/main.py --year 2017 --model GPT_4O_MINI
     deps:
     - path: data/interim/images/2017
       hash: md5
@@ -48,26 +48,26 @@ stages:
       nfiles: 1
     - path: src/main.py
       hash: md5
-      md5: 472113bdc8ad27404de9ce2e2753ccad
-      size: 4026
+      md5: 81cd5b6cd2d3f34d8d5f3762bd831802
+      size: 4031
     - path: src/prompts/prompt_builder.py
       hash: md5
       md5: b0dd0411027ead197ce9288473ba4142
       size: 3468
     - path: src/services/classifier_service.py
       hash: md5
-      md5: 983e5aff660e33b4368883e64b624d58
-      size: 4567
+      md5: f2bddb7cdd6027b462a165ba8c872866
+      size: 4572
     params:
       params.yaml:
-        classification.model: GPT_4O
+        classification.model: GPT_4O_MINI
     outs:
-    - path: data/outputs/2017/GPT_4O_answers.json
+    - path: data/outputs/2017/GPT_4O_MINI_answers.json
       hash: md5
-      md5: 8ebf769eb51ee102051fd730fd31cdd2
-      size: 94281
+      md5: 15c9c091b6672b26186eeca589f1faf2
+      size: 91702
   classify_questions@2018:
-    cmd: python src/main.py --year 2018 --model GPT_4O
+    cmd: python src/main.py --year 2018 --model GPT_4O_MINI
     deps:
     - path: data/interim/images/2018
       hash: md5
@@ -81,26 +81,26 @@ stages:
       nfiles: 1
     - path: src/main.py
       hash: md5
-      md5: 472113bdc8ad27404de9ce2e2753ccad
-      size: 4026
+      md5: 81cd5b6cd2d3f34d8d5f3762bd831802
+      size: 4031
     - path: src/prompts/prompt_builder.py
       hash: md5
       md5: b0dd0411027ead197ce9288473ba4142
       size: 3468
     - path: src/services/classifier_service.py
       hash: md5
-      md5: 983e5aff660e33b4368883e64b624d58
-      size: 4567
+      md5: f2bddb7cdd6027b462a165ba8c872866
+      size: 4572
     params:
       params.yaml:
-        classification.model: GPT_4O
+        classification.model: GPT_4O_MINI
     outs:
-    - path: data/outputs/2018/GPT_4O_answers.json
+    - path: data/outputs/2018/GPT_4O_MINI_answers.json
       hash: md5
-      md5: 09e9b2e11be2dfdfe5d06e1d2598abd4
-      size: 99739
+      md5: ff91e9438efae5652efa58fd8c4dd2f8
+      size: 97214
   classify_questions@2019:
-    cmd: python src/main.py --year 2019 --model GPT_4O
+    cmd: python src/main.py --year 2019 --model GPT_4O_MINI
     deps:
     - path: data/interim/images/2019
       hash: md5
@@ -114,26 +114,26 @@ stages:
       nfiles: 1
     - path: src/main.py
       hash: md5
-      md5: 472113bdc8ad27404de9ce2e2753ccad
-      size: 4026
+      md5: 81cd5b6cd2d3f34d8d5f3762bd831802
+      size: 4031
     - path: src/prompts/prompt_builder.py
       hash: md5
       md5: b0dd0411027ead197ce9288473ba4142
       size: 3468
     - path: src/services/classifier_service.py
       hash: md5
-      md5: 983e5aff660e33b4368883e64b624d58
-      size: 4567
+      md5: f2bddb7cdd6027b462a165ba8c872866
+      size: 4572
     params:
       params.yaml:
-        classification.model: GPT_4O
+        classification.model: GPT_4O_MINI
     outs:
-    - path: data/outputs/2019/GPT_4O_answers.json
+    - path: data/outputs/2019/GPT_4O_MINI_answers.json
       hash: md5
-      md5: 1858bc686d7334fe815a403f105da4cc
-      size: 91834
+      md5: cbd645c0cd69a70c16031102dbf3f6fe
+      size: 89281
   classify_questions@2022:
-    cmd: python src/main.py --year 2022 --model GPT_4O
+    cmd: python src/main.py --year 2022 --model GPT_4O_MINI
     deps:
     - path: data/interim/images/2022
       hash: md5
@@ -147,26 +147,26 @@ stages:
       nfiles: 1
     - path: src/main.py
       hash: md5
-      md5: 472113bdc8ad27404de9ce2e2753ccad
-      size: 4026
+      md5: 81cd5b6cd2d3f34d8d5f3762bd831802
+      size: 4031
     - path: src/prompts/prompt_builder.py
       hash: md5
       md5: b0dd0411027ead197ce9288473ba4142
       size: 3468
     - path: src/services/classifier_service.py
       hash: md5
-      md5: 983e5aff660e33b4368883e64b624d58
-      size: 4567
+      md5: f2bddb7cdd6027b462a165ba8c872866
+      size: 4572
     params:
       params.yaml:
-        classification.model: GPT_4O
+        classification.model: GPT_4O_MINI
     outs:
-    - path: data/outputs/2022/GPT_4O_answers.json
+    - path: data/outputs/2022/GPT_4O_MINI_answers.json
       hash: md5
-      md5: d070014896a5b4cd7a69c3a5a31af106
-      size: 92644
+      md5: 04538c767a3d211aef1d4ddc20db0d30
+      size: 91076
   classify_questions@2023:
-    cmd: python src/main.py --year 2023 --model GPT_4O
+    cmd: python src/main.py --year 2023 --model GPT_4O_MINI
     deps:
     - path: data/interim/images/2023
       hash: md5
@@ -180,26 +180,26 @@ stages:
       nfiles: 1
     - path: src/main.py
       hash: md5
-      md5: 472113bdc8ad27404de9ce2e2753ccad
-      size: 4026
+      md5: 81cd5b6cd2d3f34d8d5f3762bd831802
+      size: 4031
     - path: src/prompts/prompt_builder.py
       hash: md5
       md5: b0dd0411027ead197ce9288473ba4142
       size: 3468
     - path: src/services/classifier_service.py
       hash: md5
-      md5: 983e5aff660e33b4368883e64b624d58
-      size: 4567
+      md5: f2bddb7cdd6027b462a165ba8c872866
+      size: 4572
     params:
       params.yaml:
-        classification.model: GPT_4O
+        classification.model: GPT_4O_MINI
     outs:
-    - path: data/outputs/2023/GPT_4O_answers.json
+    - path: data/outputs/2023/GPT_4O_MINI_answers.json
       hash: md5
-      md5: 93924effb4e927541da7809b01f91aec
-      size: 101717
+      md5: 9a5774fc2f2ea9aceefb574be20c2371
+      size: 99703
   classify_questions@2024:
-    cmd: python src/main.py --year 2024 --model GPT_4O
+    cmd: python src/main.py --year 2024 --model GPT_4O_MINI
     deps:
     - path: data/interim/images/2024
       hash: md5
@@ -213,26 +213,26 @@ stages:
       nfiles: 1
     - path: src/main.py
       hash: md5
-      md5: 472113bdc8ad27404de9ce2e2753ccad
-      size: 4026
+      md5: 81cd5b6cd2d3f34d8d5f3762bd831802
+      size: 4031
     - path: src/prompts/prompt_builder.py
       hash: md5
       md5: b0dd0411027ead197ce9288473ba4142
       size: 3468
     - path: src/services/classifier_service.py
       hash: md5
-      md5: 983e5aff660e33b4368883e64b624d58
-      size: 4567
+      md5: f2bddb7cdd6027b462a165ba8c872866
+      size: 4572
     params:
       params.yaml:
-        classification.model: GPT_4O
+        classification.model: GPT_4O_MINI
     outs:
-    - path: data/outputs/2024/GPT_4O_answers.json
+    - path: data/outputs/2024/GPT_4O_MINI_answers.json
       hash: md5
-      md5: a8b45d0f2f3fc1e7df8e2164fce484f6
-      size: 95079
+      md5: 3fcef1d15d2cc75c84a518580000ec55
+      size: 92597
   classify_questions@2025:
-    cmd: python src/main.py --year 2025 --model GPT_4O
+    cmd: python src/main.py --year 2025 --model GPT_4O_MINI
     deps:
     - path: data/interim/images/2025
       hash: md5
@@ -246,21 +246,21 @@ stages:
       nfiles: 1
     - path: src/main.py
       hash: md5
-      md5: 472113bdc8ad27404de9ce2e2753ccad
-      size: 4026
+      md5: 81cd5b6cd2d3f34d8d5f3762bd831802
+      size: 4031
     - path: src/prompts/prompt_builder.py
       hash: md5
       md5: b0dd0411027ead197ce9288473ba4142
       size: 3468
     - path: src/services/classifier_service.py
       hash: md5
-      md5: 983e5aff660e33b4368883e64b624d58
-      size: 4567
+      md5: f2bddb7cdd6027b462a165ba8c872866
+      size: 4572
     params:
       params.yaml:
-        classification.model: GPT_4O
+        classification.model: GPT_4O_MINI
     outs:
-    - path: data/outputs/2025/GPT_4O_answers.json
+    - path: data/outputs/2025/GPT_4O_MINI_answers.json
       hash: md5
-      md5: 58c723334d03d4e1eeb0b176a0e595fb
-      size: 99998
+      md5: 7bb2a60fd261017355a46db44e581935
+      size: 97790

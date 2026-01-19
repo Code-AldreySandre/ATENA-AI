@@ -95,7 +95,7 @@ def run_experiment(year: int, model_key: str):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Pipeline de Classificação POSCOMP")
     parser.add_argument("--year", type=int, required=True, help="Ano da prova (ex: 2016)")
-    parser.add_argument("--model", type=str, default="GPT_4O", 
+    parser.add_argument("--model", type=str, default="DEEPSEEK_CODER", 
                         choices=[m.name for m in AvailableModels], 
                         help="Modelo a ser utilizado")
 
