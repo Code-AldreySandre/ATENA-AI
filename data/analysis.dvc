@@ -1,0 +1,6 @@
+outs:
+- md5: b5534b4b044ca113bd986994f3e6365a.dir
+  size: 488880
+  nfiles: 49
+  hash: md5
+  path: analysis
