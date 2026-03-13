@@ -1,10 +1,9 @@
+import csv
 import json
 import logging
 from pathlib import Path
 from typing import List, Union, Dict, Any
 
-# Ajuste do import baseado na sua estrutura de pastas (src/models)
-# Se estiver usando Pydantic V2, model_dump() é o correto.
 try:
     from src.models.question import Question
 except ImportError:
@@ -59,4 +58,47 @@ def save_json(data: List[Union['Question', Dict[str, Any]]], file_path: Union[st
     except Exception as e:
         logger.error(f"ERRO CRÍTICO ao salvar arquivo em {path_obj}: {e}")
         # Relança o erro para que o orquestrador sinalize que  falhou
+        raise e
+
+def save_csv_labels(data: List[Union['Question', Dict[str, Any]]], file_path: Union[str, Path]) -> None:
+    """
+    Salva um CSV contendo apenas o número da questão e a área classificada.
+    """
+    path_obj = Path(file_path)
+
+    # Garante que a pasta de destino existe
+    try:
+        path_obj.parent.mkdir(parents=True, exist_ok=True)
+    except OSError as e:
+        logger.error(f"Falha ao criar diretório {path_obj.parent}: {e}")
+        raise e
+
+    try:
+        with open(path_obj, mode='w', newline='', encoding='utf-8') as f:
+            writer = csv.writer(f)
+            # Cabeçalho do CSV
+            writer.writerow(['numero_questao', 'area_predita'])
+
+            for item in data:
+                # Normaliza para dicionário dependendo do formato de entrada
+                if hasattr(item, "model_dump"):
+                    item_dict = item.model_dump(by_alias=True)
+                elif hasattr(item, "dict"):
+                    item_dict = item.dict(by_alias=True)
+                elif isinstance(item, dict):
+                    item_dict = item
+                else:
+                    logger.warning(f"Item ignorado no CSV (tipo desconhecido): {type(item)}")
+                    continue
+
+                # Busca as chaves lidando com os aliases do Pydantic (number ou numero)
+                num = item_dict.get('numero', item_dict.get('number', 'N/A'))
+                area = item_dict.get('predicted_area', 'NAO_IDENTIFICADO')
+
+                writer.writerow([num, area])
+                
+        logger.info(f"CSV de labels salvo com sucesso: {path_obj}")
+
+    except Exception as e:
+        logger.error(f"ERRO CRÍTICO ao salvar CSV em {path_obj}: {e}")
         raise e

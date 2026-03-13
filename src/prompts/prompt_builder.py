@@ -9,7 +9,6 @@ from langchain_core.messages import HumanMessage
 # Configura logger
 logger = logging.getLogger(__name__)
 
-
 POSCOMP_TAXONOMY = """
 I. MATEMÁTICA:
 - Álgebra Linear
@@ -54,7 +53,7 @@ def encode_image(image_path: str) -> str:
 
 def get_classifier_prompt() -> ChatPromptTemplate:
     """
-    Retorna o Template do Prompt. 
+    Retorna o Template do Prompt com regras estritas de JSON. 
     """
     
     system_instruction = f"""
@@ -62,21 +61,23 @@ def get_classifier_prompt() -> ChatPromptTemplate:
     
     SUA TAREFA:
     1. Analisar o enunciado, as alternativas e quaisquer IMAGENS fornecidas (diagramas, códigos, grafos).
-    2. Identificar os conceitos-chave presentes (ex: SQL, autômatos, integrais, circuitos lógicos).
+    2. Identificar os conceitos-chave presentes.
     3. Classificar a questão em UMA única subárea da taxonomia oficial abaixo.
     
     --- TAXONOMIA OFICIAL ---
     {POSCOMP_TAXONOMY}
     -------------------------
     
-    REGRAS DE SAÍDA:
-    - Retorne APENAS um JSON válido.
-    - O campo 'reasoning' deve explicar quais elementos (texto ou visuais) definiram a classificação.
-    - O campo 'area' deve ser EXATAMENTE um dos sub-tópicos listados acima.
+    REGRAS DE SAÍDA EXTREMAMENTE RÍGIDAS:
+    - O seu retorno DEVE SER EXCLUSIVAMENTE um objeto JSON válido.
+    - NÃO inclua blocos de código markdown (como ```json) na resposta, apenas o texto do JSON puro.
+    - NÃO adicione nenhum texto antes ou depois do JSON.
+    - O JSON deve conter EXATAMENTE duas chaves: "reasoning" e "area".
+    - A chave "area" DEVE conter o nome EXATO de UMA das subáreas listadas na taxonomia (ex: "Banco de Dados", "Lógica Matemática"). Não crie novas categorias.
     
-    EXEMPLO DE SAÍDA JSON:
+    EXEMPLO DE SAÍDA ESPERADA:
     {{{{
-        "reasoning": "A questão apresenta um diagrama entidade-relacionamento (DER) e pede a normalização de tabelas.",
+        "reasoning": "A questão apresenta um diagrama entidade-relacionamento (DER) e pede a normalização de tabelas, conceito fundamental da área.",
         "area": "Banco de Dados"
     }}}}
     """

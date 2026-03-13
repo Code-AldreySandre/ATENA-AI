@@ -1,1 +1,1 @@
-'dict' object has no attribute 'predicted_area'
+MARITALK_API_KEY não encontrada.

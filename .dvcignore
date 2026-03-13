@@ -18,3 +18,4 @@ __pycache__
 # --- Módulos de teste ---
 src/tests/
 data/outputs/test_sanity
+/references

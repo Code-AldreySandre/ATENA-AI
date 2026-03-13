@@ -2,7 +2,6 @@ import logging
 from enum import Enum 
 from typing import Dict, Any
 
-# Ajuste do import para a nova estrutura de pastas
 from src.models.llm_interface import LLMInterface
 from langchain_core.language_models import BaseChatModel
 
@@ -19,17 +18,17 @@ class AvailableModels(Enum):
     GPT_4O = ("openai", "gpt-4o") 
     GPT_4O_MINI = ("openai", "gpt-4o-mini")
 
-    # --- DeepSeek  ---
-    DEEPSEEK_V3 = ("deepseek", "deepseek-chat")
-    DEEPSEEK_CODER = ("deepseek", "deepseek-coder")
-
     # --- Meta Llama (Via Groq) ---
     LLAMA_4_SCOUT_17B = ("groq", "meta-llama/llama-4-scout-17b-16e-instruct")
     
     # --- Google Gemini ---
     GEMINI_2_5_FLASH = ("google", "gemini-2.5-flash")
     GEMINI_2_5_PRO = ("google", "gemini-2.5-pro")
-    GEMINI_3_FLASH = ("google", "gemini-3-flash-preview") # experimental, ~instável
+    GEMINI_3_FLASH = ("google", "gemini-3-flash-preview") 
+
+    # --- Maritaca AI (Modelos Brasileiros) ---
+    SABIA_4 = ("maritalk", "sabia-4")
+    SABIAZINHO_4 = ("maritalk", "sabiazinho-4")
 
 
 class LLMProvider:
@@ -65,14 +64,15 @@ class LLMProvider:
     def get_benchmark_set() -> Dict[str, BaseChatModel]:
         """
         Retorna um dicionário com um 'Dream Team' de modelos para comparação.
-        Nota: Isso vai tentar conectar em todos. Se faltar alguma API KEY, vai dar erro.
+        Incluindo o Sabiá-4 para o benchmark de LLMs brasileiras.
         """
         logger.info("Carregando conjunto de Benchmark...")
         try:
             return {
                 "GPT-4o": LLMProvider.get_model(AvailableModels.GPT_4O),
-                "Llama-3-70B": LLMProvider.get_model(AvailableModels.LLAMA_3_70B),
-                "DeepSeek-V3": LLMProvider.get_model(AvailableModels.DEEPSEEK_V3)
+                "Gemini-3-Flash": LLMProvider.get_model(AvailableModels.GEMINI_3_FLASH),
+                "Sabia-4": LLMProvider.get_model(AvailableModels.SABIA_4),
+                "Sabiazinho-4": LLMProvider.get_model(AvailableModels.SABIAZINHO_4)
             }
         except Exception as e:
             logger.error(f"Erro ao carregar benchmark set (verifique suas chaves de API): {e}")

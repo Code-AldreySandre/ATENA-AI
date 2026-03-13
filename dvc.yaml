@@ -24,3 +24,5 @@ stages:
       outs:
         - data/outputs/${item}/${classification.model}_answers.json:
             cache: true 
+        - data/outputs/${item}/${classification.model}_labels.csv:
+            cache: true

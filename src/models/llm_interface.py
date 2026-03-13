@@ -8,6 +8,7 @@ from langchain_core.language_models import BaseChatModel
 from langchain_openai import ChatOpenAI
 from langchain_groq import ChatGroq
 from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_community.chat_models import ChatMaritalk
 
 load_dotenv()
 
@@ -17,12 +18,12 @@ logger = logging.getLogger(__name__)
 class LLMInterface:
     """
     Interface unificada para APIs de LLMs (Factory Pattern).
-    Gerencia a conexão com OpenAI, DeepSeek, Groq e Google Gemini.
+    Gerencia a conexão com OpenAI, DeepSeek, Groq, Google Gemini e Maritaca AI.
     """
 
     def __init__(
             self,
-            provider: Literal["openai", "deepseek", "groq", "google"],
+            provider: Literal["openai", "deepseek", "groq", "google", "maritalk"],
             model_name: str,
             temperature: float = 0.5,
             max_tokens: int = 1000,
@@ -100,6 +101,22 @@ class LLMInterface:
             max_retries=2
         )
 
+    def _get_maritalk(self) -> ChatMaritalk:
+        """
+        Conector para Maritaca AI (Sabiá-4 / Sabiazinho-4).
+        """
+        api_key = self.api_key or os.getenv("MARITALK_API_KEY")
+        if not api_key:
+            logger.error("Tentativa de uso do Maritalk sem chave de API configurada.")
+            raise ValueError("MARITALK_API_KEY não encontrada.")
+
+        return ChatMaritalk(
+            model=self.model_name,
+            api_key=api_key,
+            temperature=self.temperature,
+            max_tokens=self.max_tokens
+        )
+
     def get_llm(self) -> BaseChatModel:
         """
         Retorna a instância do LangChain pronta para uso (Singleton da instância).
@@ -118,6 +135,8 @@ class LLMInterface:
                 self._llm = self._get_groq()
             elif self.provider == "google":
                 self._llm = self._get_google()
+            elif self.provider == "maritalk":
+                self._llm = self._get_maritalk()
             else:
                 raise ValueError(f"Provedor '{self.provider}' não suportado.")
         except Exception as e:
