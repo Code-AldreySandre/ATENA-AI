@@ -6,145 +6,159 @@ import unicodedata
 import glob
 
 def remover_acentos(txt):
-    """Remove acentos para garantir que a comparação seja justa."""
-    if pd.isna(txt):
-        return ""
-    txt = str(txt)
-    return ''.join(c for c in unicodedata.normalize('NFD', txt) if unicodedata.category(c) != 'Mn')
+    """Normaliza strings para comparação (remove acentos e converte para caixa alta)."""
+    if pd.isna(txt): return ""
+    return ''.join(c for c in unicodedata.normalize('NFD', str(txt)) if unicodedata.category(c) != 'Mn').upper().strip()
 
 def definir_grande_area(numero):
     """Categoriza a questão conforme a estrutura oficial do POSCOMP."""
     try:
         n = int(numero)
-        if 1 <= n <= 20:
-            return "fundamentos_matematica"
-        elif 21 <= n <= 50:
-            return "fundamentos_computacao"
-        elif 51 <= n <= 70:
-            return "tecnologia_computacao"
-        else:
-            return "outros"
-    except:
-        return "nao_identificado"
+        if 1 <= n <= 20: return "fundamentos_matematica"
+        elif 21 <= n <= 50: return "fundamentos_computacao"
+        elif 51 <= n <= 70: return "tecnologia_computacao"
+        return "outros"
+    except: return "nao_identificado"
 
-def generate_csv(json_path, labels_path, output_path):
-    """Gera o CSV individual comparando predição da LLM com o gabarito."""
+def get_labels_as_df(year_output_dir):
+    """Localiza o gabarito e limpa nomes de colunas de forma agressiva."""
+    year = os.path.basename(year_output_dir.rstrip(os.sep))
+    path_oficial = os.path.join(year_output_dir, f"{year}_labels_official.csv")
+    path_juiz = os.path.join(year_output_dir, f"{year}_labels.csv")
+    
+    path_final = path_oficial if os.path.exists(path_oficial) else path_juiz
+    
+    if not os.path.exists(path_final):
+        return None
+
+    try:
+        # Tenta ler com vírgula primeiro, que é o padrão 
+        df = pd.read_csv(path_final, sep=None, engine='python', encoding='utf-8-sig')
+        
+        #  Remove espaços extras e caracteres invisíveis dos nomes das colunas
+        df.columns = [str(c).strip().lower() for c in df.columns]
+        
+        # Mapeamento flexível
+        col_map = {}
+        for col in df.columns:
+            if 'numero' in col or 'questao' in col:
+                col_map[col] = 'numero'
+            elif 'area' in col or 'predita' in col:
+                col_map[col] = 'area_oficial'
+        
+        df = df.rename(columns=col_map)
+        
+        if 'numero' not in df.columns:
+            raise KeyError(f"Coluna de número não encontrada. Colunas lidas: {list(df.columns)}")
+
+        df['numero'] = df['numero'].astype(int)
+        df['fonte_gabarito'] = 'OFICIAL' if 'official' in path_final else 'GPT_4O_JUDGE'
+        
+        print(f" Gabarito carregado: {os.path.basename(path_final)} ({len(df)} questões)")
+        return df[['numero', 'area_oficial', 'fonte_gabarito']]
+        
+    except Exception as e:
+        print(f" ;-; Erro ao ler gabarito {path_final}: {e}")
+        return None
+
+def generate_csv(json_path, labels_df, output_path):
+    """Compara predição da LLM com o gabarito e salva resultado."""
     try:
         with open(json_path, 'r', encoding='utf-8') as f:
             dados_json = json.load(f)
         
-        registros_llm = []
+        registros = []
         for item in dados_json:
-            registros_llm.append({
-                'numero': item.get('numero'),
-                'modelo_output': item.get('predicted_area', '') 
-            })
-        df_modelo = pd.DataFrame(registros_llm)
+            num = item.get('numero')
+            pred = item.get('predicted_area')
+            if num is not None:
+                registros.append({'numero': int(num), 'modelo_output': pred})
+
+        df_modelo = pd.DataFrame(registros)
+        df_final = pd.merge(df_modelo, labels_df, on='numero', how='left')
+        
+        # Checagem de acerto normalizada
+        df_final['acertou'] = df_final.apply(
+            lambda r: remover_acentos(r['modelo_output']) != "" and 
+                      (remover_acentos(r['modelo_output']) in remover_acentos(r['area_oficial']) or 
+                       remover_acentos(r['area_oficial']) in remover_acentos(r['modelo_output'])), 
+            axis=1
+        )
+        
+        os.makedirs(os.path.dirname(output_path), exist_ok=True)
+        df_final.to_csv(output_path, index=False, sep=';', encoding='utf-8-sig')
+        print(f"\(^ > ^)/ Sucesso: {os.path.basename(output_path)}")
     except Exception as e:
-        print(f"Erro ao ler JSON: {e}")
-        return
-
-    try:
-        df_labels = pd.read_csv(labels_path)
-        renomeios = {'numero_questao': 'numero', 'area_predita': 'area_oficial'}
-        df_labels = df_labels.rename(columns=lambda c: renomeios.get(c, c))
-    except Exception as e:
-        print(f"Erro ao ler CSV de labels: {e}")
-        return
-
-    df_final = pd.merge(df_modelo, df_labels, on='numero', how='left')
-    df_final['modelo_output'] = df_final['modelo_output'].astype(str).str.strip().str.upper()
-    df_final['area_oficial'] = df_final['area_oficial'].astype(str).str.strip().str.upper()
-
-    def checar_acerto(row):
-        mod_limpo = remover_acentos(row['modelo_output'])
-        ofc_limpo = remover_acentos(row['area_oficial'])
-        return mod_limpo and ofc_limpo and (mod_limpo in ofc_limpo or ofc_limpo in mod_limpo)
-
-    df_final['acertou'] = df_final.apply(checar_acerto, axis=1)
-    
-    os.makedirs(os.path.dirname(output_path), exist_ok=True)
-    df_final.to_csv(output_path, index=False, sep=';', encoding='utf-8-sig')
-    print(f"Sucesso: {output_path}")
-
-def generate_year_summary(year, analysis_dir):
-    """Consolida todos os comparativos de um ano específico em um único arquivo de análise."""
-    year_dir = os.path.join(analysis_dir, year)
-    csv_files = glob.glob(os.path.join(year_dir, f"comparativo_{year}_*.csv"))
-    
-    if not csv_files:
-        return
-
-    all_models_df = []
-    for file_path in csv_files:
-        if "RESUMO_ANUAL" in file_path: continue
-            
-        model_name = os.path.basename(file_path).replace(f"comparativo_{year}_", "").replace(".csv", "")
-        df = pd.read_csv(file_path, sep=';')
-        df['modelo'] = model_name
-        df['grande_area'] = df['numero'].apply(definir_grande_area)
-        all_models_df.append(df)
-
-    if all_models_df:
-        summary_df = pd.concat(all_models_df, ignore_index=True)
-        output_path = os.path.join(year_dir, f"RESUMO_ANUAL_{year}.csv")
-        summary_df.to_csv(output_path, index=False, sep=';', encoding='utf-8-sig')
-        print(f"--> Unificado do ano {year} gerado em: {output_path}")
+        print(f" ;-; Erro ao processar {os.path.basename(json_path)}: {e}")
 
 def process_entire_directory(input_dir, analysis_dir):
-    """Lê todos os JSONs de uma pasta de ano e gera os comparativos individuais."""
+    """Processa todos os competidores de um ano específico."""
     year = os.path.basename(input_dir.rstrip(os.sep))
-    labels_path = os.path.join(input_dir, f"{year}_labels.csv")
+    df_gabarito = get_labels_as_df(input_dir)
     
-    if not os.path.exists(labels_path):
-        print(f"Erro: Gabarito {labels_path} não encontrado.")
+    if df_gabarito is None:
+        print(f";-; Abortando: Nenhum gabarito encontrado em {input_dir}")
         return
 
     json_files = glob.glob(os.path.join(input_dir, "*_answers.json"))
-    for json_path in json_files:
-        model_name = os.path.basename(json_path).replace("_answers.json", "")
-        output_path = os.path.join(analysis_dir, year, f"comparativo_{year}_{model_name}.csv")
-        generate_csv(json_path, labels_path, output_path)
-
-def generate_master_dataset(base_analysis_dir, output_file):
-    """Consolida os resultados de todos os anos disponíveis no diretório de análise."""
-    all_dfs = []
-    csv_files = glob.glob(os.path.join(base_analysis_dir, "**", "comparativo_*.csv"), recursive=True)
+    for j in json_files:
+        model_name = os.path.basename(j).replace("_answers.json", "")
+        # O GPT-4O é o Juiz, não entra como competidor
+        if model_name == "GPT_4O": continue
+        
+        out = os.path.join(analysis_dir, year, f"comparativo_{year}_{model_name}.csv")
+        generate_csv(j, df_gabarito, out)
     
-    for file_path in csv_files:
-        if "RESUMO_ANUAL" in file_path: continue
-        try:
-            df = pd.read_csv(file_path, sep=';')
-            filename = os.path.basename(file_path).replace("comparativo_", "").replace(".csv", "")
-            df['ano'], df['modelo'] = filename.split("_", 1)
-            df['grande_area'] = df['numero'].apply(definir_grande_area)
-            all_dfs.append(df)
-        except: continue
+    # Gera o Resumo Anual consolidado
+    generate_year_summary(year, analysis_dir)
 
+def generate_year_summary(year, analysis_dir):
+    year_dir = os.path.join(analysis_dir, year)
+    csv_files = glob.glob(os.path.join(year_dir, f"comparativo_{year}_*.csv"))
+    all_dfs = []
+    for f in csv_files:
+        if "RESUMO_ANUAL" in f: continue
+        df = pd.read_csv(f, sep=';')
+        df['modelo'] = os.path.basename(f).replace(f"comparativo_{year}_", "").replace(".csv", "")
+        all_dfs.append(df)
+    
+    if all_dfs:
+        resumo = pd.concat(all_dfs, ignore_index=True)
+        resumo['grande_area'] = resumo['numero'].apply(definir_grande_area)
+        resumo.to_csv(os.path.join(year_dir, f"RESUMO_ANUAL_{year}.csv"), index=False, sep=';', encoding='utf-8-sig')
+        print(f"Resumo Anual {year} gerado.")
+
+def generate_master_dataset(analysis_dir, output_file):
+    """Une todos os comparativos de todos os anos em um único CSV."""
+    all_dfs = []
+    # Busca recursiva por comparativos individuais
+    files = glob.glob(os.path.join(analysis_dir, "**", "comparativo_*.csv"), recursive=True)
+    for f in files:
+        if "RESUMO_ANUAL" in f: continue
+        df = pd.read_csv(f, sep=';')
+        # Extrai Ano e Modelo do nome do arquivo
+        parts = os.path.basename(f).replace("comparativo_", "").replace(".csv", "").split("_", 1)
+        df['ano'] = parts[0]
+        df['modelo'] = parts[1]
+        df['grande_area'] = df['numero'].apply(definir_grande_area)
+        all_dfs.append(df)
+    
     if all_dfs:
         pd.concat(all_dfs, ignore_index=True).to_csv(output_file, index=False, sep=';', encoding='utf-8-sig')
-        print(f"Master dataset salvo em: {output_file}")
+        print(f"✨ Master Dataset gerado com sucesso em: {output_file}")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", choices=["single", "master", "dir"], default="single")
-    parser.add_argument("--year", help="Ano da prova")
-    parser.add_argument("--model", help="Nome do modelo")
-    parser.add_argument("--input_dir", help="Diretório de entrada para o modo 'dir'")
+    parser.add_argument("--mode", choices=["dir", "master"], default="dir")
+    parser.add_argument("--input_dir", help="Pasta com os JSONs (ex: data/outputs/2019)")
     args = parser.parse_args()
     
     analysis_dir = os.path.join("data", "analysis")
 
-    if args.mode == "single":
-        base_dir = os.path.join("data", "outputs", args.year)
-        generate_csv(
-            os.path.join(base_dir, f"{args.model}_answers.json"),
-            os.path.join(base_dir, f"{args.year}_labels.csv"),
-            os.path.join(analysis_dir, args.year, f"comparativo_{args.year}_{args.model}.csv")
-        )
-    elif args.mode == "dir":
-        process_entire_directory(args.input_dir, analysis_dir)
-        year_name = os.path.basename(args.input_dir.rstrip(os.sep))
-        generate_year_summary(year_name, analysis_dir)
+    if args.mode == "dir":
+        if not args.input_dir:
+            print("Erro: Modo 'dir' exige --input_dir")
+        else:
+            process_entire_directory(args.input_dir, analysis_dir)
     elif args.mode == "master":
         generate_master_dataset(analysis_dir, os.path.join(analysis_dir, "master_poscomp_dataset.csv"))
