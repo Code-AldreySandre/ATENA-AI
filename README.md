@@ -1,12 +1,5 @@
 #  Classificador de Questões POSCOMP com LLMs 
 
-![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)
-![DVC](https://img.shields.io/badge/DVC-Data%20Version%20Control-9cf?logo=dvc)
-![DagsHub](https://img.shields.io/badge/Storage-DagsHub-black?logo=dagshub)
-![Gemini](https://img.shields.io/badge/Model-Gemini%202.5%20Flash-4285F4?logo=google)
-![OpenAI]()
-![Llama]()
-
 ## Descrição do Projeto
 Este projeto implementa um pipeline de **IA** para classificação das questões do exame POSCOMP (Exame Nacional para Ingresso na Pós-Graduação em Computação). 
 
@@ -15,15 +8,7 @@ O sistema utiliza **Large Language Models (LLMs)** multimodais de última geraç
 ## Arquitetura 
 
 ## Modelos aplicados
-A configuração é feita via `params.yaml`. Atualmente suportando:
 
-| Provider | Modelo | Especialidade | Status |
-| :--- | :--- | :--- | :--- |
-| **Google** | `GEMINI_2_5_FLASH` | **Velocidade & Visão (Recomendado)** | ✅ Ativo |
-| **Google** | `GEMINI_1_5_PRO` | Raciocínio Complexo | ✅ Ativo |
-| **Groq** | `LLAMA_4_SCOUT_17B` | Visão & Eficiência | ✅ Ativo |
-| **OpenAI** | `GPT_4O` | Benchmark (Referência) | ✅ Ativo |
-| **DeepSeek** | `DEEPSEEK_V3` | Coding & Lógica | ✅ Ativo |
 
 ---
 
@@ -33,11 +18,34 @@ A estrutura do projeto segue a arquitetura de MLOps, garantindo a rastreabilidad
 ```bash
 Poscomp-Classifier/
 ├── data/
-│   ├── raw/             # PDFs originais
-│   └── outputs/         # JSONs gerados pelos modelos (Versionado pelo DVC)
+|   ├── analysis/
+|   ├── interim/            # Questões e imagens das provas extraídas pelo Braziliam Extractor
+|         └── images        # Imagens das questões da prova
+|         └── question_json # Json das provas 
+|   ├── outputs/            # respostas das LLMs (Large Language Models)
+│   ├── processed           # bases geradas pelo json_scraper
+│   ├── raw                 # PDFs e Gabaritos originais das provas 
+|
+├── notebooks               # jupyter notebooks com análises; metadados salvos em dvc
+├── reports                 # imagens, gráficos e tabelas gerados das análises
+├── scrape/
+|    └── json_scraper.py    # gera dataset do desemepnho dos modelos
 ├── src/
-│   ├── models/          # Lógica dos LLMs (Provider/Factory)
-│   ├── services/        # Regras de negócio
+|   ├── loader/
+|       └── json_loader.py
+│   ├── models/   
+|       └── llm_interface.py
+|       └── llm_provider.py
+|       └── question.py
+|   ├── prompts/ 
+|       └── prompt_builder.py      
+│   ├── services/   
+|       └── classifier_service.py
+|   ├── utils/ 
+|       └── paths.py
+|       └── response_writer.py
+|   ├── visualization/    
+|       └── PoscompEvaluator.py # Módulo de métricas e análise estatística
 │   └── main.py          # Ponto de entrada
 ├── dvc.yaml             # Definição do Pipeline
 ├── params.yaml          # Configuração dos experimentos
