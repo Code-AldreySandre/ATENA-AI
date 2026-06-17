@@ -7,8 +7,13 @@ venv/
 env/
 *.egg-info/
 .pytest_cache/
-notebooks/
-reports/
+
+notebooks/analysis_models_2019.ipynb
+notebooks/analysis_models_2022.ipynb
+notebooks/Braziliam_articles.ipynb
+notebooks/judge_analysis.ipynb
+notebooks/MSL_analysis.ipynb
+reports/paper_results_consolidation.ipynb
 
 # --- Envs ---
 .env
