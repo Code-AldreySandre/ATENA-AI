@@ -52,7 +52,7 @@ Poscomp-Classifier/
 └── pyproject.toml       # Dependências
 ```
 
-## Configuração e Intalação
+## Configuração e Instalação
 
 ### 1. Pré-requisitos
 * Python 3.10+
@@ -68,42 +68,3 @@ cd Poscomp-Classifier
 # Instale as dependências
 poetry install
 ```
-
-## Colaboradores
-
-Agradecemos às seguintes pessoas que contribuíram para este projeto:
-
-<table>
-  <tr>
-    <td align="center">
-      <a href="https://lattes.cnpq.br/1659693816509187" title="defina o título do link">
-        <img src="https://avatars.githubusercontent.com/u/73586340?v=4" width="100px;" alt="Foto do Jean Carlos no GitHub"/><br>
-        <sub>
-          <b>Jean Carlos</b>
-        </sub>
-      </a>
-    </td>
-    <td align="center">
-      <a href="#" title="defina o título do link">
-        <img src="https://avatars.githubusercontent.com/u/165036139?v=4" width="100px;" alt="Foto do Aldrey Sandre no GitHub"/><br>
-        <sub>
-          <b>Aldrey Sandre</b>
-        </sub>
-      </a>
-    </td>
-    <td align="center">
-      <a href="https://lattes.cnpq.br/9157422386900321" title="defina o título do link">
-        <img src="https://avatars.githubusercontent.com/u/7088562?v=4" width="100px;" alt="Foto do Reginaldo Santos no GitHub"/><br>
-        <sub>
-          <b>Reginaldo Santos</b>
-        </sub>
-      </a>
-    </td>
-  </tr>
-</table>
-
-## Contato
-Para dúvidas ou colaborações, entre em contato:
-- **Nome**: Aldrey Sandre
-- **Email**: aldreycordeiro96@gmail.com
-- **LinkedIn**: [Clique aqui!](www.linkedin.com/in/aldrey-sandre)
