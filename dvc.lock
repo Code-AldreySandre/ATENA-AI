@@ -1,7 +1,7 @@
 schema: '2.0'
 stages:
   classify_questions@2016:
-    cmd: python src/main.py --year 2016 --model GPT_5_4_MINI
+    cmd: python src/main.py --year 2016 --model GPT_5_4
     deps:
     - path: data/interim/images/2016
       hash: md5
@@ -27,18 +27,18 @@ stages:
       size: 4159
     params:
       params.yaml:
-        classification.model: GPT_5_4_MINI
+        classification.model: GPT_5_4
     outs:
-    - path: data/outputs/2016/GPT_5_4_MINI_answers.json
+    - path: data/outputs/2016/GPT_5_4_answers.json
       hash: md5
-      md5: 78e03324a42cd5931d065d91a281b5cb
-      size: 99642
-    - path: data/outputs/2016/GPT_5_4_MINI_labels.csv
+      md5: b56818aab3e9398cef33d1e73e12b2b6
+      size: 103249
+    - path: data/outputs/2016/GPT_5_4_labels.csv
       hash: md5
-      md5: b31e120b94095b0fd0480ec24296a13f
-      size: 2104
+      md5: 00ef520e09d4315dd9df99df22088289
+      size: 2090
   classify_questions@2017:
-    cmd: python src/main.py --year 2017 --model GPT_5_4_MINI
+    cmd: python src/main.py --year 2017 --model GPT_5_4
     deps:
     - path: data/interim/images/2017
       hash: md5
@@ -64,18 +64,18 @@ stages:
       size: 4159
     params:
       params.yaml:
-        classification.model: GPT_5_4_MINI
+        classification.model: GPT_5_4
     outs:
-    - path: data/outputs/2017/GPT_5_4_MINI_answers.json
+    - path: data/outputs/2017/GPT_5_4_answers.json
       hash: md5
-      md5: ad35255f66e6d9a3e04ada573c9799b9
-      size: 93720
-    - path: data/outputs/2017/GPT_5_4_MINI_labels.csv
+      md5: 66e4507251caec19c19506791b7de31e
+      size: 98008
+    - path: data/outputs/2017/GPT_5_4_labels.csv
       hash: md5
-      md5: a7871bf0e55367cbdb1dd28338122ebb
-      size: 2106
+      md5: e70db197828ad6a02c87ed200674fce8
+      size: 2079
   classify_questions@2018:
-    cmd: python src/main.py --year 2018 --model GPT_5_4_MINI
+    cmd: python src/main.py --year 2018 --model GPT_5_4
     deps:
     - path: data/interim/images/2018
       hash: md5
@@ -101,18 +101,18 @@ stages:
       size: 4159
     params:
       params.yaml:
-        classification.model: GPT_5_4_MINI
+        classification.model: GPT_5_4
     outs:
-    - path: data/outputs/2018/GPT_5_4_MINI_answers.json
+    - path: data/outputs/2018/GPT_5_4_answers.json
       hash: md5
-      md5: 39d0dc25067be718241c9ccde9a1d8f9
-      size: 98017
-    - path: data/outputs/2018/GPT_5_4_MINI_labels.csv
+      md5: 9a2635dee8970f69a66c34aacb14a381
+      size: 101636
+    - path: data/outputs/2018/GPT_5_4_labels.csv
       hash: md5
-      md5: b5686c8cb2efcbffbb079ec5dd4d5f6c
-      size: 2106
+      md5: 6299229f9e51f1f5f7b9a9b146c0b1d8
+      size: 2128
   classify_questions@2019:
-    cmd: python src/main.py --year 2019 --model GPT_5_4_MINI
+    cmd: python src/main.py --year 2019 --model GEMINI_3_1_PRO
     deps:
     - path: data/interim/images/2019
       hash: md5
@@ -138,18 +138,18 @@ stages:
       size: 4159
     params:
       params.yaml:
-        classification.model: GPT_5_4_MINI
+        classification.model: GEMINI_3_1_PRO
     outs:
-    - path: data/outputs/2019/GPT_5_4_MINI_answers.json
+    - path: data/outputs/2019/GEMINI_3_1_PRO_answers.json
       hash: md5
-      md5: 9c7d945a513168c7e1b1eeb917b06aec
-      size: 90563
-    - path: data/outputs/2019/GPT_5_4_MINI_labels.csv
+      md5: 785e77d08a0ae119d161bb288e3ba19e
+      size: 93319
+    - path: data/outputs/2019/GEMINI_3_1_PRO_labels.csv
       hash: md5
-      md5: ffa9e7a826a1d73359f451b23ab33109
-      size: 2141
+      md5: 5999ede344224057c02aa7a4c41cc977
+      size: 2022
   classify_questions@2022:
-    cmd: python src/main.py --year 2022 --model GPT_5_4_MINI
+    cmd: python src/main.py --year 2022 --model GEMINI_3_1_PRO
     deps:
     - path: data/interim/images/2022
       hash: md5
@@ -175,18 +175,18 @@ stages:
       size: 4159
     params:
       params.yaml:
-        classification.model: GPT_5_4_MINI
+        classification.model: GEMINI_3_1_PRO
     outs:
-    - path: data/outputs/2022/GPT_5_4_MINI_answers.json
+    - path: data/outputs/2022/GEMINI_3_1_PRO_answers.json
       hash: md5
-      md5: 427d259a60ffc6656e1989774e5fb556
-      size: 91348
-    - path: data/outputs/2022/GPT_5_4_MINI_labels.csv
+      md5: d04dac962780dbb4e43ea624b2514ed1
+      size: 93954
+    - path: data/outputs/2022/GEMINI_3_1_PRO_labels.csv
       hash: md5
-      md5: c7126b993e55d5da80c10571bee73c2e
-      size: 2150
+      md5: ce1ff1f8661758587352b2380ab8a98d
+      size: 2139
   classify_questions@2023:
-    cmd: python src/main.py --year 2023 --model GPT_5_4_MINI
+    cmd: python src/main.py --year 2023 --model GEMINI_3_1_PRO
     deps:
     - path: data/interim/images/2023
       hash: md5
@@ -212,18 +212,18 @@ stages:
       size: 4159
     params:
       params.yaml:
-        classification.model: GPT_5_4_MINI
+        classification.model: GEMINI_3_1_PRO
     outs:
-    - path: data/outputs/2023/GPT_5_4_MINI_answers.json
+    - path: data/outputs/2023/GEMINI_3_1_PRO_answers.json
       hash: md5
-      md5: 3805f1479d438a9fca329c6cf46aed60
-      size: 100923
-    - path: data/outputs/2023/GPT_5_4_MINI_labels.csv
+      md5: e9aa6ed0063d53ce1a5c5b228aa208b2
+      size: 101612
+    - path: data/outputs/2023/GEMINI_3_1_PRO_labels.csv
       hash: md5
-      md5: 8ea926adc1084c24d7f2c89973463919
-      size: 2078
+      md5: 5b78c1bf4ad2bbf15694629e926755ee
+      size: 2058
   classify_questions@2024:
-    cmd: python src/main.py --year 2024 --model GPT_5_4_MINI
+    cmd: python src/main.py --year 2024 --model GEMINI_3_1_PRO
     deps:
     - path: data/interim/images/2024
       hash: md5
@@ -249,18 +249,18 @@ stages:
       size: 4159
     params:
       params.yaml:
-        classification.model: GPT_5_4_MINI
+        classification.model: GEMINI_3_1_PRO
     outs:
-    - path: data/outputs/2024/GPT_5_4_MINI_answers.json
+    - path: data/outputs/2024/GEMINI_3_1_PRO_answers.json
       hash: md5
-      md5: 3d44f8386048646a9899af3948863548
-      size: 94591
-    - path: data/outputs/2024/GPT_5_4_MINI_labels.csv
+      md5: 9446a0cbb62c9f44be2aeec65b3c84a7
+      size: 95720
+    - path: data/outputs/2024/GEMINI_3_1_PRO_labels.csv
       hash: md5
-      md5: 832a2bc86afd05ea53187413229823e4
-      size: 2068
+      md5: ca2ec74fce22d895e8acca6acca4c3f6
+      size: 2060
   classify_questions@2025:
-    cmd: python src/main.py --year 2025 --model GPT_5_4_MINI
+    cmd: python src/main.py --year 2025 --model GEMINI_3_1_PRO
     deps:
     - path: data/interim/images/2025
       hash: md5
@@ -286,13 +286,13 @@ stages:
       size: 4159
     params:
       params.yaml:
-        classification.model: GPT_5_4_MINI
+        classification.model: GEMINI_3_1_PRO
     outs:
-    - path: data/outputs/2025/GPT_5_4_MINI_answers.json
+    - path: data/outputs/2025/GEMINI_3_1_PRO_answers.json
       hash: md5
-      md5: ea011a3027a976999e0fa77cbb308faa
-      size: 97772
-    - path: data/outputs/2025/GPT_5_4_MINI_labels.csv
+      md5: 938440299b0d5798ce298bac628c84ec
+      size: 99274
+    - path: data/outputs/2025/GEMINI_3_1_PRO_labels.csv
       hash: md5
-      md5: b6e666d1100182aab3ed56087ef2afd3
-      size: 2097
+      md5: 45a94424e4ad74a3ff0d648927586c83
+      size: 2058

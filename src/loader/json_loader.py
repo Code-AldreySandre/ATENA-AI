@@ -24,15 +24,15 @@ class POSCOMPLoader:
         else:
             try:
                 if not year_json_dir.exists():
-                     logger.error(f"Pasta do ano não encontrada: {year_json_dir}")
-                     return []
+                        logger.error(f"Pasta do ano não encontrada: {year_json_dir}")
+                        return []
                 file_path = next(year_json_dir.glob("*.json"))
             except StopIteration:
                 logger.error(f"Nenhum arquivo .json encontrado em {year_json_dir}")
                 return []
 
         if not file_path.exists():
-            logger.error(f"Arquivo não encontrado: {file_path}")
+            logger.error(f"Arquivo não encontrado: {file_path}") 
             return []
 
         logger.info(f"Carregando prova de {year}: {file_path.name}")

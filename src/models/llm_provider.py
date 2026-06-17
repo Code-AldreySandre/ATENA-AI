@@ -5,7 +5,6 @@ from typing import Dict, Any
 from src.models.llm_interface import LLMInterface
 from langchain_core.language_models import BaseChatModel
 
-# Configura logger local
 logger = logging.getLogger(__name__)
 
 class AvailableModels(Enum):
@@ -14,19 +13,19 @@ class AvailableModels(Enum):
     Tupla: (provider_name, api_model_name)
     """
 
-    # --- Open AI ---
+
     GPT_4O = ("openai", "gpt-4o") 
     GPT_4O_MINI = ("openai", "gpt-4o-mini")
+    GPT_5_4 = ("openai", "gpt-5.4")
+    GPT_5_4_MINI = ("openai", "gpt-5.4-mini")
 
-    # --- Meta Llama (Via Groq) ---
     LLAMA_4_SCOUT_17B = ("groq", "meta-llama/llama-4-scout-17b-16e-instruct")
     
-    # --- Google Gemini ---
     GEMINI_2_5_FLASH = ("google", "gemini-2.5-flash")
     GEMINI_2_5_PRO = ("google", "gemini-2.5-pro")
     GEMINI_3_FLASH = ("google", "gemini-3-flash-preview") 
-
-    # --- Maritaca AI (Modelos Brasileiros) ---
+    GEMINI_3_1_PRO = ("google", "gemini-3.1-pro-preview")
+ 
     SABIA_4 = ("maritalk", "sabia-4")
     SABIAZINHO_4 = ("maritalk", "sabiazinho-4")
 
@@ -44,12 +43,10 @@ class LLMProvider:
         max_tokens: int = 2000
     ) -> BaseChatModel:
         
-        # Desempacota a tupla do Enum
         provider_type, model_name = model_enum.value
 
         logger.info(f"Instanciando Factory: {model_name} via {provider_type} (Temp: {temperature})")
 
-        # Chama a interface de conexão
         interface = LLMInterface(
             provider=provider_type,
             model_name=model_name,

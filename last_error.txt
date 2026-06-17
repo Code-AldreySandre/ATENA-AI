@@ -1,1 +1,0 @@
-MARITALK_API_KEY não encontrada.

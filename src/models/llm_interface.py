@@ -61,7 +61,6 @@ class LLMInterface:
 
         return ChatOpenAI(
             model=self.model_name,
-            # URL base padrão da DeepSeek
             base_url="https://api.deepseek.com", 
             api_key=api_key,
             temperature=self.temperature,

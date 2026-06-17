@@ -55,21 +55,17 @@ class ClassifierService:
             # Formata texto
             text_input = self._format_question_text(question)
             
-            # Resolve caminhos das imagens pegando a lista que o json_loader já preparou
             img_paths = question.get("images_paths", [])
 
-            # 3. Constrói mensagem
             user_message = build_user_message(
                 question_text=text_input,
                 images_paths=img_paths
             )
 
-            # 4. Invoca a LLM
             response_dict = self.chain.invoke({
                 "messages": [user_message]
             })
             
-            # 5. Normaliza e Salva
             response_normalized = {k.lower(): v for k, v in response_dict.items()}
 
             question["predicted_area"] = response_normalized.get("area", "NAO_IDENTIFICADO")
@@ -100,7 +96,6 @@ class ClassifierService:
             q_processed = self.classify_question(q)
             processed_questions.append(q_processed)
             
-            # Verificação segura com .get()
             if q_processed.get("predicted_area") != "ERRO_PROCESSAMENTO":
                 success_count += 1
 

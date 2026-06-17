@@ -1,15 +1,12 @@
 from pathlib import Path
 
-# raiz do projeto
 ROOT_DIR = Path(__file__).resolve().parent.parent.parent
 
-# Define diretórios principais
 DATA_DIR = ROOT_DIR / "data"
 RAW_DIR = DATA_DIR / "raw"
 INTERIM_DIR = DATA_DIR / "interim"
 OUTPUTS_DIR = DATA_DIR / "outputs"
 
-# Define subpastas específicas
 QUESTIONS_DIR = INTERIM_DIR / "question_json"
 IMAGES_DIR = INTERIM_DIR / "images"
 

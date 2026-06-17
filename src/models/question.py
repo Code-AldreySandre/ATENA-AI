@@ -13,7 +13,7 @@ class Question(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
     # Dados Identificadores
-    year: int = Field(..., description="Ano da prova (ex: 2016)")
+    year: int = Field(..., description="Ano da prova")
     number: int = Field(..., alias="numero", description="Número da questão")
     
     # Conteúdo da Questão
@@ -53,7 +53,7 @@ class Question(BaseModel):
         """Wrapper para serialização segura."""
         return self.model_dump()
 
-    # Método extra útil para debug
+    # Método extra para debug
     def __str__(self):
         img_info = f" [Com {len(self.images_paths)} imagens]" if self.has_image else ""
         return f"<Question {self.year} - #{self.number}{img_info}>"

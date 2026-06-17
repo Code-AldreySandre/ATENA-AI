@@ -1,5 +1,5 @@
 [core]
-    remote = origin
-['remote "origin"']
-    url = s3://dvc
-    endpointurl = https://dagshub.com/Code-AldreySandre/Poscomp-Classifier.s3
+    autostage = true
+    remote = server_local
+['remote "server_local"']
+    url = /home/aldrey-sandre/Documents/Data Science/poscomp_server

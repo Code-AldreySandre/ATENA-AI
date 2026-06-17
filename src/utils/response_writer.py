@@ -10,7 +10,6 @@ except ImportError:
     # Fallback ou aviso se a estrutura mudar
     pass 
 
-# Configura logger local
 logger = logging.getLogger(__name__)
 
 def save_json(data: List[Union['Question', Dict[str, Any]]], file_path: Union[str, Path]) -> None:
@@ -24,18 +23,15 @@ def save_json(data: List[Union['Question', Dict[str, Any]]], file_path: Union[st
     """
     path_obj = Path(file_path)
 
-    # 1. Garante que a pasta de destino existe (ex: data/outputs/2016)
     try:
         path_obj.parent.mkdir(parents=True, exist_ok=True)
     except OSError as e:
         logger.error(f"Falha ao criar diretório {path_obj.parent}: {e}")
         raise e
 
-    # 2. Serialização (Converte Pydantic -> Dict)
     serialized_data = []
     
     for item in data:
-        # Verifica se é uma instância da classe Question 
         if hasattr(item, "model_dump"):
             # Pydantic V2
             serialized_data.append(item.model_dump())
@@ -47,8 +43,7 @@ def save_json(data: List[Union['Question', Dict[str, Any]]], file_path: Union[st
         else:
             logger.warning(f"Item de tipo desconhecido encontrado ao salvar: {type(item)}. Tentando conversão forçada.")
             serialized_data.append(str(item))
-
-    # 3. Escrita no disco 
+ 
     try:
         with open(path_obj, 'w', encoding='utf-8') as f:
             json.dump(serialized_data, f, ensure_ascii=False, indent=4)
@@ -57,7 +52,6 @@ def save_json(data: List[Union['Question', Dict[str, Any]]], file_path: Union[st
         
     except Exception as e:
         logger.error(f"ERRO CRÍTICO ao salvar arquivo em {path_obj}: {e}")
-        # Relança o erro para que o orquestrador sinalize que  falhou
         raise e
 
 def save_csv_labels(data: List[Union['Question', Dict[str, Any]]], file_path: Union[str, Path]) -> None:
@@ -65,8 +59,6 @@ def save_csv_labels(data: List[Union['Question', Dict[str, Any]]], file_path: Un
     Salva um CSV contendo apenas o número da questão e a área classificada.
     """
     path_obj = Path(file_path)
-
-    # Garante que a pasta de destino existe
     try:
         path_obj.parent.mkdir(parents=True, exist_ok=True)
     except OSError as e:
