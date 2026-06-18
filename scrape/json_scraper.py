@@ -11,7 +11,7 @@ def remover_acentos(txt):
     nfkd = unicodedata.normalize('NFD', str(txt))
     txt = ''.join(c for c in nfkd if unicodedata.category(c) != 'Mn').upper().strip()
     
-    # Remove repetição de palavras (gagueira)
+  
     words = txt.split()
     new_words = []
     for w in words:
@@ -112,7 +112,7 @@ def generate_df_from_json(json_path, labels_df):
         df_modelo = pd.DataFrame(registros)
         df_final = pd.merge(df_modelo, labels_df, on='numero', how='left')
         
-        # Lógica de acerto (compara as strings normalizadas)
+        # Lógica de acerto 
         df_final['acertou'] = df_final.apply(
             lambda r: remover_acentos(r['modelo_output']) != "" and 
                       (remover_acentos(r['modelo_output']) == remover_acentos(r['area_oficial'])), 
