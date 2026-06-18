@@ -223,7 +223,7 @@ stages:
       md5: 5b78c1bf4ad2bbf15694629e926755ee
       size: 2058
   classify_questions@2024:
-    cmd: python src/main.py --year 2024 --model GEMINI_3_1_PRO
+    cmd: python src/main.py --year 2024 --model SABIAZINHO_4
     deps:
     - path: data/interim/images/2024
       hash: md5
@@ -237,28 +237,28 @@ stages:
       nfiles: 1
     - path: src/main.py
       hash: md5
-      md5: 1d54feacfb3ca0470c1fa32df8a78203
-      size: 4424
+      md5: d87746c1a2c8b76981ed992ce720f0b9
+      size: 3687
     - path: src/prompts/prompt_builder.py
       hash: md5
       md5: ac022fbe80a181c888ba75be321081c6
       size: 3743
     - path: src/services/classifier_service.py
       hash: md5
-      md5: 92dfec1025cf4849bddf292f3b3dad41
-      size: 4159
+      md5: 72e0e2f3b4884cefb1d41b404a2742dc
+      size: 3924
     params:
       params.yaml:
-        classification.model: GEMINI_3_1_PRO
+        classification.model: SABIAZINHO_4
     outs:
-    - path: data/outputs/2024/GEMINI_3_1_PRO_answers.json
+    - path: data/outputs/2024/SABIAZINHO_4_answers.json
       hash: md5
-      md5: 9446a0cbb62c9f44be2aeec65b3c84a7
-      size: 95720
-    - path: data/outputs/2024/GEMINI_3_1_PRO_labels.csv
+      md5: c298eeca808721b8c6a6e47ffb0e6e38
+      size: 110091
+    - path: data/outputs/2024/SABIAZINHO_4_labels.csv
       hash: md5
-      md5: ca2ec74fce22d895e8acca6acca4c3f6
-      size: 2060
+      md5: 3b09909ee396558d3e7bdec5d89d92d0
+      size: 2137
   classify_questions@2025:
     cmd: python src/main.py --year 2025 --model GEMINI_3_1_PRO
     deps:

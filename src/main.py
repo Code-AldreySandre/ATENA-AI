@@ -3,7 +3,6 @@ import argparse
 import logging
 import time
 import mlflow
-import dagshub
 from pathlib import Path
 
 
@@ -25,7 +24,6 @@ def run_experiment(year: int, model_key: str):
     """
     
     # Inicializa DagsHub + MLflow
-    dagshub.init(repo_owner="Code-AldreySandre", repo_name="Poscomp-Classifier", mlflow=True)
     
     mlflow.set_experiment("Classificacao_POSCOMP")
 
@@ -35,7 +33,7 @@ def run_experiment(year: int, model_key: str):
         mlflow.log_param("model", model_key)
         mlflow.log_param("temperature", 0.0)
         
-        logger.info(f"=== Iniciando Experimento: {year} com {model_key} ===")
+        logger.info(f"Iniciando Experimento: {year} com {model_key} ===")
         start_time = time.time()
 
         try:
@@ -94,8 +92,8 @@ def run_experiment(year: int, model_key: str):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Pipeline de Classificação POSCOMP")
-    parser.add_argument("--year", type=int, required=True, help="Ano da prova (ex: 2016)")
-    parser.add_argument("--model", type=str, default="GPT_4O", 
+    parser.add_argument("--year", type=int, required=True,)
+    parser.add_argument("--model", type=str, default="SABIAZINHO_4" , 
                         choices=[m.name for m in AvailableModels], 
                         help="Modelo a ser utilizado")
 

@@ -6,7 +6,7 @@ import unicodedata
 import glob
 
 def remover_acentos(txt):
-    """Normaliza strings para comparação (ASCII puro, sem acentos, caixa alta)."""
+    """Normaliza strings para comparação."""
     if pd.isna(txt) or str(txt).strip() == "": return ""
     nfkd = unicodedata.normalize('NFD', str(txt))
     txt = ''.join(c for c in nfkd if unicodedata.category(c) != 'Mn').upper().strip()
@@ -71,9 +71,7 @@ def extract_data_from_item(item):
     Busca de forma genérica o número e a predição dentro do objeto JSON.
     Isso generaliza a extração independente de como o modelo nomeou as chaves.
     """
-    # Possíveis chaves para o número da questão
     chaves_numero = ['numero', 'question_number', 'id', 'questao', 'q']
-    # Possíveis chaves para a área prevista
     chaves_predicao = ['predicted_area', 'area', 'resposta', 'prediction', 'modelo_output', 'subject']
     
     numero = None

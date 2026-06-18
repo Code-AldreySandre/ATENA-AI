@@ -84,7 +84,7 @@ class ClassifierService:
 
     def classify_batch(self, questions: List[dict]) -> List[dict]:
         total = len(questions)
-        logger.info(f"--- Iniciando classificação em lote de {total} questões ---")
+        logger.info(f"#### Iniciando classificação em lote de {total} questões ####")
         
         processed_questions = []
         success_count = 0
@@ -99,7 +99,7 @@ class ClassifierService:
             if q_processed.get("predicted_area") != "ERRO_PROCESSAMENTO":
                 success_count += 1
 
-        logger.info(f"--- Lote finalizado ---")
+        logger.info(f"### Lote finalizado ###")
         if total > 0:
             logger.info(f"Taxa de Sucesso Técnico: {success_count}/{total} ({success_count/total:.1%})")
         
