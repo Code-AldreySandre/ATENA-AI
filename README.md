@@ -1,4 +1,4 @@
-#  Classificador de Questões POSCOMP com LLMs 
+# ATENA: classificador de questões POSCOMP com LLMs 
 
 ## Descrição do Projeto
 Este projeto implementa um pipeline de **IA** para classificação das questões do exame POSCOMP (Exame Nacional para Ingresso na Pós-Graduação em Computação). 
