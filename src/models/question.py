@@ -1,34 +1,29 @@
-from typing import Dict, Optional, List
+from typing import Dict, Optional, List, Any
 from pydantic import BaseModel, Field, ConfigDict
 
 class Question(BaseModel):
     """
-    Representa uma questão do POSCOMP.
+    Representa uma questão do POSCOMP direcionada a Resolução e Self-Consistency
     
-    Compatível com o JSON original (via aliases) e preparado 
-    para o pipeline de MLOps (Listas de imagens e metadados).
-    """
-    
-   
-    model_config = ConfigDict(populate_by_name=True)
+    Compatível com o JSON original (via aliases).
 
-    # Dados Identificadores
+    """
+
+    model_config = ConfigDict(populate_by_name=True)
     year: int = Field(..., description="Ano da prova")
     number: int = Field(..., alias="numero", description="Número da questão")
-    
-    # Conteúdo da Questão
     text: str = Field(..., alias="enunciado", description="O enunciado da questão")
     options: Dict[str, str] = Field(..., alias="alternativas", description="Dicionário de opções")
-    
-    # Gabarito 
     correct_answer: Optional[str] = Field(None, description="Gabarito oficial (A, B, C, D, E)")
-    
-    # Multimodalidade 
     images_paths: List[str] = Field(default_factory=list, description="Lista de caminhos completos das imagens")
 
-    # Campos de Predição 
-    predicted_area: Optional[str] = Field(None, description="Área predita pelo modelo ")
-    reasoning: Optional[str] = Field(None, description="Cadeia de pensamento (CoT) gerada pelo modelo")
+    # self-consistency
+    attempts: List[Dict[str, Any]] = Field(default_factory=list,description="Lista com as 10 tentativas do modelo")
+    consensus_answer: Optional[str] = Field(None, description="Moda das alternativas nas tentativas")
+
+    # Classification by micro-areas.
+    #predicted_area: Optional[str] = Field(None, description="Área predita pelo modelo ")
+    #reasoning: Optional[str] = Field(None, description="Cadeia de pensamento (CoT) gerada pelo modelo")
 
     @property
     def has_image(self) -> bool:

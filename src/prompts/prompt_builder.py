@@ -6,41 +6,7 @@ from typing import List
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.messages import HumanMessage
 
-# Configura logger
 logger = logging.getLogger(__name__)
-
-POSCOMP_TAXONOMY = """
-I. MATEMÁTICA:
-- Álgebra Linear
-- Análise Combinatória
-- Cálculo Diferencial e Integral
-- Geometria Analítica
-- Lógica Matemática
-- Matemática Discreta
-- Probabilidade e Estatística
-
-II. FUNDAMENTOS DA COMPUTAÇÃO:
-- Análise de Algoritmos
-- Algoritmos e Estrutura de Dados
-- Arquitetura e Organização de Computadores
-- Circuitos Digitais
-- Linguagens de Programação
-- Linguagens Formais, Autômatos e Computabilidade
-- Organização de Arquivos e Dados
-- Sistemas Operacionais
-- Técnicas de Programação
-- Teoria dos Grafos
-
-III. TECNOLOGIA DA COMPUTAÇÃO:
-- Banco de Dados
-- Compiladores
-- Computação Gráfica
-- Engenharia de Software
-- Inteligência Artificial
-- Processamento de Imagens
-- Redes de Computadores
-- Sistemas Distribuídos
-"""
 
 def encode_image(image_path: str) -> str:
     """Lê uma imagem do disco e converte para Base64."""
@@ -51,37 +17,33 @@ def encode_image(image_path: str) -> str:
         logger.error(f"Erro ao codificar imagem {image_path}: {e}")
         return ""
 
-def get_classifier_prompt() -> ChatPromptTemplate:
+def get_solver_prompt() -> ChatPromptTemplate:
     """
-    Retorna o Template do Prompt com regras estritas de JSON. 
+    Retorna o Template do Prompt com regras estritas de JSON para resolução das questões (Zero-Shot CoT). 
     """
     
-    system_instruction = f"""
-    Você é um Especialista Acadêmico responsável por classificar questões do exame POSCOMP.
+    system_instruction = """
+    Você é um candidato de alto nível prestando o exame POSCOMP (Exame Nacional para Ingresso na Pós-Graduação em Computação).
     
     SUA TAREFA:
-    1. Analisar o enunciado, as alternativas e quaisquer IMAGENS fornecidas (diagramas, códigos, grafos).
-    2. Identificar os conceitos-chave presentes.
-    3. Classificar a questão em UMA única subárea da taxonomia oficial abaixo.
+    1. Analisar cuidadosamente o enunciado, as alternativas (A, B, C, D, E) e quaisquer IMAGENS fornecidas (diagramas, códigos, grafos, tabelas).
+    2. Resolver o problema detalhando o seu raciocínio lógico passo a passo.
+    3. Identificar e retornar a alternativa correta.
     
-    --- TAXONOMIA OFICIAL ---
-    {POSCOMP_TAXONOMY}
-    -------------------------
-    
-    REGRAS DE SAÍDA EXTREMAMENTE RÍGIDAS:
+    REGRAS DE SAÍDA:
     - O seu retorno DEVE SER EXCLUSIVAMENTE um objeto JSON válido.
     - NÃO inclua blocos de código markdown (como ```json) na resposta, apenas o texto do JSON puro.
     - NÃO adicione nenhum texto antes ou depois do JSON.
-    - O JSON deve conter EXATAMENTE duas chaves: "reasoning" e "area".
-    - A chave "area" DEVE conter o nome EXATO de UMA das subáreas listadas na taxonomia (ex: "Banco de Dados", "Lógica Matemática"). Não crie novas categorias.
+    - O JSON deve conter EXATAMENTE duas chaves, NESTA ORDEM: "reasoning" (sua explicação lógica detalhada) e "answer" (a letra da alternativa correta).
+    - A chave "answer" DEVE conter APENAS UMA letra maiúscula correspondente à alternativa correta: "A", "B", "C", "D" ou "E". 
+    - Caso conclua que a questão possui mais de uma resposta correta, não possui resposta, ou deve ser anulada, retorne "X" na chave "answer".
     
-    EXEMPLO DE SAÍDA ESPERADA:
-    {{{{
-        "reasoning": "A questão apresenta um diagrama entidade-relacionamento (DER) e pede a normalização de tabelas, conceito fundamental da área.",
-        "area": "Banco de Dados"
-    }}}}
+    EXEMPLO DE FORMATO DE SAÍDA:
+    {{
+        "reasoning": "Substitua este texto pelo seu raciocínio passo a passo resolvendo o problema matemático ou algorítmico...",
+        "answer": "C"
+    }}
     """
-    
     return ChatPromptTemplate.from_messages([
         ("system", system_instruction),
         ("placeholder", "{messages}") 
@@ -92,14 +54,10 @@ def build_user_message(question_text: str, images_paths: List[str]) -> HumanMess
     Constrói a mensagem do usuário suportando Texto + Múltiplas Imagens (Multimodal).
     """
     content_payload = []
-
-    # Adiciona o Texto da Questão
     content_payload.append({
         "type": "text",
         "text": question_text
     })
-
-    # Adiciona as Imagens 
     if images_paths:
         for img_path in images_paths:
             base64_img = encode_image(img_path)
