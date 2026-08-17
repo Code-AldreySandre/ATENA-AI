@@ -4,6 +4,7 @@ import os
 import argparse
 import unicodedata
 import glob
+from collections import Counter
 
 def remover_acentos(txt):
     """Normaliza strings para comparação."""
@@ -11,7 +12,6 @@ def remover_acentos(txt):
     nfkd = unicodedata.normalize('NFD', str(txt))
     txt = ''.join(c for c in nfkd if unicodedata.category(c) != 'Mn').upper().strip()
     
-  
     words = txt.split()
     new_words = []
     for w in words:
@@ -50,14 +50,11 @@ def get_labels_as_df(year_input_dir):
             if 'NUMERO' in col.upper() or 'QUESTAO' in col.upper():
                 col_map[col] = 'numero'
             elif 'AREA' in col.upper() or 'GABARITO' in col.upper() or 'OFICIAL' in col.upper():
-                col_map[col] = 'area_oficial'
+                col_map[col] = 'area_oficial' # area_oficial agora representa o gabarito (A, B, C, D, E)
         
         df = df.rename(columns=col_map)
         
-        # Limpa possíveis tabs (\t) nas strings de área
-        df['area_oficial'] = df['area_oficial'].apply(lambda x: str(x).split('\t')[0].strip())
-        
-        # Garante que numero seja numérico para evitar erros no merge
+        df['area_oficial'] = df['area_oficial'].apply(lambda x: str(x).split('\t')[0].strip().upper())
         df['numero'] = pd.to_numeric(df['numero'], errors='coerce').fillna(0).astype(int)
         df['fonte_gabarito'] = 'OFICIAL'
         
@@ -68,14 +65,11 @@ def get_labels_as_df(year_input_dir):
 
 def extract_data_from_item(item):
     """
-    Busca de forma genérica o número e a predição dentro do objeto JSON.
-    Isso generaliza a extração independente de como o modelo nomeou as chaves.
+    Busca o número da questão e a lista de respostas geradas nas 10 tentativas.
     """
     chaves_numero = ['numero', 'question_number', 'id', 'questao', 'q']
-    chaves_predicao = ['predicted_area', 'area', 'resposta', 'prediction', 'modelo_output', 'subject']
-    
     numero = None
-    predicao = ""
+    respostas = []
 
     # Varre as chaves possíveis para encontrar o número
     for chave in chaves_numero:
@@ -83,48 +77,77 @@ def extract_data_from_item(item):
             numero = item[chave]
             break
             
-    # Varre as chaves possíveis para encontrar a predição
-    for chave in chaves_predicao:
-        if chave in item and item[chave] is not None:
-            predicao = item[chave]
-            break
+    # Extrai todas as alternativas marcadas na lista de "attempts"
+    for attempt in item.get("attempts", []):
+        ans = attempt.get("answer", "")
+        if ans:
+            respostas.append(str(ans).strip().upper())
             
-    return numero, predicao
+    return numero, respostas
 
 def generate_df_from_json(json_path, labels_df):
-    """Processa o JSON de um modelo e cruza com o gabarito oficial."""
+    """Processa o JSON de um modelo, cruza com o gabarito e calcula métricas Self-Consistency."""
     try:
         with open(json_path, 'r', encoding='utf-8') as f:
             dados_json = json.load(f)
         
         registros = []
         for item in dados_json:
-            num, pred = extract_data_from_item(item)
+            num, respostas = extract_data_from_item(item)
             
-            # Só adiciona se encontrou um número de questão válido
-            if num is not None:
-                registros.append({'numero': int(num), 'modelo_output': str(pred)})
+            if num is not None and respostas:
+                registros.append({
+                    'numero': int(num), 
+                    'respostas_lista': respostas
+                })
 
         if not registros:
-            print(f" ;-; Aviso: Nenhum dado de questão/predição encontrado em {os.path.basename(json_path)}")
+            print(f" ;-; Aviso: Nenhum dado válido encontrado em {os.path.basename(json_path)}")
             return None
 
         df_modelo = pd.DataFrame(registros)
         df_final = pd.merge(df_modelo, labels_df, on='numero', how='left')
         
-        # Lógica de acerto 
-        df_final['acertou'] = df_final.apply(
-            lambda r: remover_acentos(r['modelo_output']) != "" and 
-                      (remover_acentos(r['modelo_output']) == remover_acentos(r['area_oficial'])), 
-            axis=1
-        )
+        # Função interna para aplicar as 4 métricas exigidas pela nova metodologia
+        def calc_metrics(row):
+            gabarito = str(row['area_oficial']).strip().upper()
+            respostas = row['respostas_lista']
+            n_attempts = len(respostas)
+            
+            if n_attempts == 0:
+                return pd.Series([0.0, 0, 0, 0, "N/A"])
+            
+            # Mean Accuracy
+            acertos = sum(1 for r in respostas if r == gabarito)
+            mean_acc = acertos / n_attempts
+            
+            # Pass@N (Acertou pelo menos uma vez?)
+            pass_n = 1 if gabarito in respostas else 0
+            
+            # TAR@N (Estabilidade / Concordância Total)
+            tar_n = 1 if len(set(respostas)) == 1 else 0
+            
+            # Cons@N e Resposta Consenso - moda - usa Counter para lidar com empates veyr
+            counts = Counter(respostas)
+            consenso = counts.most_common(1)[0][0]
+            cons_n = 1 if consenso == gabarito else 0
+            
+            return pd.Series([mean_acc, pass_n, tar_n, cons_n, consenso])
+
+        # Aplica os cálculos no DataFrame
+        df_final[['mean_accuracy', 'pass_10', 'tar_10', 'cons_10', 'resposta_consenso']] = df_final.apply(calc_metrics, axis=1)
+        
+        # Converte a lista para string separada por vírgulas para visualização no CSV
+        df_final['todas_respostas'] = df_final['respostas_lista'].apply(lambda x: ','.join(x))
+        df_final.drop(columns=['respostas_lista'], inplace=True)
+        
         return df_final
     except Exception as e:
         print(f" ;-; Erro no JSON {os.path.basename(json_path)}: {e}")
         return None
 
 def process_entire_directory(input_dir, analysis_dir):
-    """Lê todos os JSONs da pasta e gera o resumo anual."""
+    """Lê todos os JSONs da pasta e gera o resumo analítico consolidado."""
     year = os.path.basename(input_dir.rstrip(os.sep))
     df_gabarito = get_labels_as_df(input_dir)
     
@@ -142,22 +165,28 @@ def process_entire_directory(input_dir, analysis_dir):
             df_modelo['modelo'] = model_name
             df_modelo['grande_area'] = df_modelo['numero'].apply(definir_grande_area)
             all_year_data.append(df_modelo)
-            print(f" -> Processado: {model_name}")
+            print(f" -> Processado e métricas calculadas: {model_name}")
 
     if all_year_data:
         resumo_anual = pd.concat(all_year_data, ignore_index=True)
         out_dir = os.path.join(analysis_dir, year)
         os.makedirs(out_dir, exist_ok=True)
         
+        colunas_ordem = [
+            'modelo', 'numero', 'grande_area', 'area_oficial', 'resposta_consenso', 
+            'mean_accuracy', 'pass_10', 'tar_10', 'cons_10', 'todas_respostas', 'fonte_gabarito'
+        ]
+        resumo_anual = resumo_anual[[c for c in colunas_ordem if c in resumo_anual.columns]]
+        
         path_save = os.path.join(out_dir, f"RESUMO_ANUAL_{year}.csv")
         resumo_anual.to_csv(path_save, index=False, sep=';', encoding='utf-8-sig')
-        print(f"\n SUCESSO: {path_save} gerado.")
+        print(f"\n Pai d'égua: gerado em -> {path_save}")
     else:
         print(f"\n ;-; Nenhum dado para gerar resumo no diretório {input_dir}.")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--input_dir", required=True, help="Ex: data/outputs/2022")
+    parser.add_argument("input_dir", required=True, help="Ex: data/outputs/2025")
     args = parser.parse_args()
     
     analysis_path = os.path.join("data", "analysis")
