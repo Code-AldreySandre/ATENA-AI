@@ -30,14 +30,13 @@ Thumbs.db
 logs/
 
 # --- DVC  ---
-/data/raw
-/data/interim
 /data/processed
 /data/outputs
 /data/external
 src/tests/sanity_check.py
 data/outputs/test_sanity
 data/analysis
+reports/
 
 
 # Cache local do DVC 
