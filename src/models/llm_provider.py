@@ -4,6 +4,7 @@ from typing import Dict, Any
 
 from src.models.llm_interface import LLMInterface
 from langchain_core.language_models import BaseChatModel
+from langchain_huggingface import ChatHuggingFace, HuggingFaceEndpoint
 
 logger = logging.getLogger(__name__)
 
@@ -13,21 +14,26 @@ class AvailableModels(Enum):
     Tupla: (provider_name, api_model_name)
     """
 
-
     GPT_4O = ("openai", "gpt-4o") 
     GPT_4O_MINI = ("openai", "gpt-4o-mini")
     GPT_5_4 = ("openai", "gpt-5.4")
     GPT_5_4_MINI = ("openai", "gpt-5.4-mini")
-
-    LLAMA_4_SCOUT_17B = ("groq", "meta-llama/llama-4-scout-17b-16e-instruct")
     
     GEMINI_2_5_FLASH = ("google", "gemini-2.5-flash")
     GEMINI_2_5_PRO = ("google", "gemini-2.5-pro")
     GEMINI_3_FLASH = ("google", "gemini-3-flash-preview") 
-    GEMINI_3_1_PRO = ("google", "gemini-3.1-pro-preview")
+    GEMINI_3_1_PRO = ("google", "gemini-3.1-pro")
+    GEMINI_3_7_FLASH = ("google", "gemini-3.7-flash")
  
     SABIA_4 = ("maritalk", "sabia-4")
     SABIAZINHO_4 = ("maritalk", "sabiazinho-4")
+
+    QWEN_SUBSC_27B = ("groq", "qwen/qwen3.6-27b")
+
+    DEEPSEEK_R1 = ("huggingface", "deepseek-ai/DeepSeek-R1-Distill-Llama-8B")
+    DEEPSEEK_V4_PRO = ("deepseek", "deepseek-v4-pro")
+    DEEPSEEK_V4_FLASH = ("deepseek", "deepseek-v4-flash")
+    DEEPSEEK_V4_FLASH_VISION_EXP = ("deepseek", "deepseek-v4-flash-vision-exp")
 
 
 class LLMProvider:
@@ -40,7 +46,7 @@ class LLMProvider:
     def get_model(
         model_enum: AvailableModels,
         temperature: float = 0.1, 
-        max_tokens: int = 2000
+        max_tokens: int = 8192
     ) -> BaseChatModel:
         
         provider_type, model_name = model_enum.value
