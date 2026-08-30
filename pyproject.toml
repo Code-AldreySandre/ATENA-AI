@@ -31,6 +31,8 @@ dependencies = [
     "maritalk (>=0.2.7,<0.3.0)",
     "plotly (>=6.6.0,<7.0.0)",
     "scipy (>=1.17.1,<2.0.0)",
+    "langchain-huggingface (>=1.2.2,<2.0.0)",
+    "pymupdf (>=1.28.2,<2.0.0)",
 ]
 
 [tool.poetry]  
@@ -41,6 +43,7 @@ packages = [
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^9.0.2"
+ipykernel = "^7.3.0"
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
