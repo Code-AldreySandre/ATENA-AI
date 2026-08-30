@@ -4,7 +4,67 @@ import os
 import argparse
 import unicodedata
 import glob
+import re
 from collections import Counter
+
+import fitz  
+
+class GabaritoPDFExtractor:
+    """Classe para localizar e extrair automaticamente o gabarito do PDF oficial."""
+    
+    @staticmethod
+    def extract_csv(year, raw_base_dir, output_dir):
+        pdf_path = os.path.join(raw_base_dir, str(year), f"gabarito{year}.pdf")
+        csv_path = os.path.join(output_dir, f"{year}_labels_official.csv")
+        
+        if os.path.exists(csv_path):
+            print(f" -> Gabarito CSV já existe em: {csv_path}")
+            return True
+            
+        if not os.path.exists(pdf_path):
+            print(f" ;-; Aviso: PDF do gabarito não encontrado em {pdf_path}. Verifique se o caminho existe.")
+            return False
+            
+        try:
+            print(f" -> Iniciando extração de gabarito do PDF: {pdf_path}")
+            doc = fitz.open(pdf_path)
+            texto_completo = ""
+            for pagina in doc:
+                texto_completo += pagina.get_text("text") + "\n"
+            doc.close()
+            
+            padrao = re.compile(r'\b(\d{2})\s*-\s*([A-E]?)\b')
+            resultados = padrao.findall(texto_completo)
+            
+            gabarito_dict = {}
+            for num_str, resposta in resultados:
+                num = int(num_str)
+                resp = resposta.strip().upper()
+                
+                if not resp:
+                    resp = '*'
+                    
+                gabarito_dict[num] = resp
+            
+            if not gabarito_dict:
+                print(" ;-; Falha: Nenhuma questão encontrada no PDF utilizando as regras de Regex.")
+                return False
+                
+            registros = []
+            for i in range(1, 71):
+                resposta = gabarito_dict.get(i, '*')
+                registros.append({"numero": i, "area_oficial": resposta})
+                
+            df_gabarito = pd.DataFrame(registros)
+            
+            df_gabarito.to_csv(csv_path, index=False, encoding='utf-8-sig')
+            print(f" -> Sucesso! Gabarito extraído do PDF e salvo em: {csv_path}")
+            return True
+            
+        except Exception as e:
+            print(f" ;-; Erro crítico ao extrair gabarito do PDF: {e}")
+            return False
+
 
 def remover_acentos(txt):
     """Normaliza strings para comparação."""
@@ -39,10 +99,7 @@ def get_labels_as_df(year_input_dir):
         return None
 
     try:
-        # Detecta separador automaticamente (sep=None)
         df = pd.read_csv(path_oficial, sep=None, engine='python', encoding='utf-8-sig')
-        
-        # Normalização de colunas
         df.columns = [remover_acentos(c).lower() for c in df.columns]
         
         col_map = {}
@@ -50,10 +107,9 @@ def get_labels_as_df(year_input_dir):
             if 'NUMERO' in col.upper() or 'QUESTAO' in col.upper():
                 col_map[col] = 'numero'
             elif 'AREA' in col.upper() or 'GABARITO' in col.upper() or 'OFICIAL' in col.upper():
-                col_map[col] = 'area_oficial' # area_oficial agora representa o gabarito (A, B, C, D, E)
+                col_map[col] = 'area_oficial' 
         
         df = df.rename(columns=col_map)
-        
         df['area_oficial'] = df['area_oficial'].apply(lambda x: str(x).split('\t')[0].strip().upper())
         df['numero'] = pd.to_numeric(df['numero'], errors='coerce').fillna(0).astype(int)
         df['fonte_gabarito'] = 'OFICIAL'
@@ -71,13 +127,11 @@ def extract_data_from_item(item):
     numero = None
     respostas = []
 
-    # Varre as chaves possíveis para encontrar o número
     for chave in chaves_numero:
         if chave in item and item[chave] is not None:
             numero = item[chave]
             break
             
-    # Extrai todas as alternativas marcadas na lista de "attempts"
     for attempt in item.get("attempts", []):
         ans = attempt.get("answer", "")
         if ans:
@@ -108,7 +162,6 @@ def generate_df_from_json(json_path, labels_df):
         df_modelo = pd.DataFrame(registros)
         df_final = pd.merge(df_modelo, labels_df, on='numero', how='left')
         
-        # Função interna para aplicar as 4 métricas exigidas pela nova metodologia
         def calc_metrics(row):
             gabarito = str(row['area_oficial']).strip().upper()
             respostas = row['respostas_lista']
@@ -117,27 +170,18 @@ def generate_df_from_json(json_path, labels_df):
             if n_attempts == 0:
                 return pd.Series([0.0, 0, 0, 0, "N/A"])
             
-            # Mean Accuracy
             acertos = sum(1 for r in respostas if r == gabarito)
             mean_acc = acertos / n_attempts
-            
-            # Pass@N (Acertou pelo menos uma vez?)
             pass_n = 1 if gabarito in respostas else 0
-            
-            # TAR@N (Estabilidade / Concordância Total)
             tar_n = 1 if len(set(respostas)) == 1 else 0
             
-            # Cons@N e Resposta Consenso - moda - usa Counter para lidar com empates veyr
             counts = Counter(respostas)
             consenso = counts.most_common(1)[0][0]
             cons_n = 1 if consenso == gabarito else 0
             
             return pd.Series([mean_acc, pass_n, tar_n, cons_n, consenso])
 
-        # Aplica os cálculos no DataFrame
         df_final[['mean_accuracy', 'pass_10', 'tar_10', 'cons_10', 'resposta_consenso']] = df_final.apply(calc_metrics, axis=1)
-        
-        # Converte a lista para string separada por vírgulas para visualização no CSV
         df_final['todas_respostas'] = df_final['respostas_lista'].apply(lambda x: ','.join(x))
         df_final.drop(columns=['respostas_lista'], inplace=True)
         
@@ -146,11 +190,16 @@ def generate_df_from_json(json_path, labels_df):
         print(f" ;-; Erro no JSON {os.path.basename(json_path)}: {e}")
         return None
 
-def process_entire_directory(input_dir, analysis_dir):
+def process_entire_directory(input_dir, analysis_dir, raw_base_dir):
     """Lê todos os JSONs da pasta e gera o resumo analítico consolidado."""
     year = os.path.basename(input_dir.rstrip(os.sep))
-    df_gabarito = get_labels_as_df(input_dir)
     
+    # -------------------------------------------------------------
+    # NOVA ETAPA: Tenta extrair o CSV do PDF Oficial automaticamente
+    # -------------------------------------------------------------
+    GabaritoPDFExtractor.extract_csv(year, raw_base_dir, input_dir)
+    
+    df_gabarito = get_labels_as_df(input_dir)
     if df_gabarito is None: 
         return
 
@@ -186,8 +235,9 @@ def process_entire_directory(input_dir, analysis_dir):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("input_dir", required=True, help="Ex: data/outputs/2025")
+    parser.add_argument("input_dir", help="Ex: data/outputs/2025")
     args = parser.parse_args()
-    
     analysis_path = os.path.join("data", "analysis")
-    process_entire_directory(args.input_dir, analysis_path)
+    raw_path = os.path.join("data", "raw", "Provas-POSCOMP")
+    
+    process_entire_directory(args.input_dir, analysis_path, raw_path)

@@ -260,7 +260,7 @@ stages:
       md5: 3b09909ee396558d3e7bdec5d89d92d0
       size: 2137
   classify_questions@2025:
-    cmd: python src/main.py --year 2025 --model GEMINI_3_1_PRO
+    cmd: python src/main.py --year 2025 --model DEEPSEEK_V4_FLASH_VISION_EXP
     deps:
     - path: data/interim/images/2025
       hash: md5
@@ -269,8 +269,8 @@ stages:
       nfiles: 3
     - path: data/interim/question_json/2025
       hash: md5
-      md5: 407babaf43b6f6491955cc30a1d7b51b.dir
-      size: 71851
+      md5: 7ed8b20eda3f9ed0e778835806417aa8.dir
+      size: 72043
       nfiles: 1
     - path: src/main.py
       hash: md5
@@ -278,21 +278,21 @@ stages:
       size: 3687
     - path: src/prompts/prompt_builder.py
       hash: md5
-      md5: 98002af970f1b699974a3f0d4853cf6a
-      size: 3721
+      md5: a416eb73410a1af3109096c4a42e8393
+      size: 3276
     - path: src/services/classifier_service.py
       hash: md5
-      md5: 72e0e2f3b4884cefb1d41b404a2742dc
-      size: 3924
+      md5: 68b96df1b95834ceb9a0fe3c6ba170d9
+      size: 5934
     params:
       params.yaml:
-        classification.model: GEMINI_3_1_PRO
+        classification.model: DEEPSEEK_V4_FLASH_VISION_EXP
     outs:
-    - path: data/outputs/2025/GEMINI_3_1_PRO_answers.json
+    - path: data/outputs/2025/DEEPSEEK_V4_FLASH_VISION_EXP_answers.json
       hash: md5
-      md5: 4411e1e15dfb212b7a885156557e54c2
-      size: 100673
-    - path: data/outputs/2025/GEMINI_3_1_PRO_labels.csv
+      md5: a417fdd08d7a66b70c735739242dc05b
+      size: 633087
+    - path: data/outputs/2025/DEEPSEEK_V4_FLASH_VISION_EXP_labels.csv
       hash: md5
-      md5: 9ccf40e77e4412abb51fa8381b3590d6
-      size: 2079
+      md5: 8d4cc8b28cab616a607bad4f18e34320
+      size: 1490
