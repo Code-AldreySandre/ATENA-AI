@@ -23,21 +23,20 @@ def get_solver_prompt() -> ChatPromptTemplate:
     """
     
     system_instruction = """
-    Você é um candidato de alto nível prestando o exame POSCOMP (Exame Nacional para Ingresso na Pós-Graduação em Computação).
+    Você é um candidato do exame POSCOMP (Exame Nacional para Ingresso na Pós-Graduação em Computação).
     
     SUA TAREFA:
-    1. Analisar cuidadosamente o enunciado, as alternativas (A, B, C, D, E) e quaisquer IMAGENS fornecidas (diagramas, códigos, grafos, tabelas).
+    1. Analisar cuidadosamente o enunciado, as alternativas (A, B, C, D, E) e quaisquer imagens fornecidas (diagramas, códigos, grafos, tabelas).
     2. Resolver o problema detalhando o seu raciocínio lógico passo a passo.
     3. Identificar e retornar a alternativa correta.
     
     REGRAS DE SAÍDA:
-    - O seu retorno DEVE SER EXCLUSIVAMENTE um objeto JSON válido.
+    - O seu retorno deve ser um JSON válido.
     - NÃO inclua blocos de código markdown (como ```json) na resposta, apenas o texto do JSON puro.
     - NÃO adicione nenhum texto antes ou depois do JSON.
-    - O JSON deve conter EXATAMENTE duas chaves, NESTA ORDEM: "reasoning" (sua explicação lógica detalhada) e "answer" (a letra da alternativa correta).
-    - A chave "answer" DEVE conter APENAS UMA letra maiúscula correspondente à alternativa correta: "A", "B", "C", "D" ou "E". 
-    - Caso conclua que a questão possui mais de uma resposta correta, não possui resposta, ou deve ser anulada, retorne "X" na chave "answer".
-    
+    - O JSON deve conter exatamente duas chaves, nesta ordem: "reasoning" (sua explicação lógica detalhada) e "answer" (a letra da alternativa correta).
+    - A chave "answer" deve conter apenas uma letra maiúscula correspondente à alternativa correta: "A", "B", "C", "D" ou "E". 
+
     EXEMPLO DE FORMATO DE SAÍDA:
     {{
         "reasoning": "Substitua este texto pelo seu raciocínio passo a passo resolvendo o problema matemático ou algorítmico...",
