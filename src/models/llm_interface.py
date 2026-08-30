@@ -3,27 +3,25 @@ import logging
 from typing import Optional, Literal, Any
 from dotenv import load_dotenv
 
-
 from langchain_core.language_models import BaseChatModel
 from langchain_openai import ChatOpenAI
 from langchain_groq import ChatGroq
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_community.chat_models import ChatMaritalk
+from langchain_huggingface import ChatHuggingFace, HuggingFaceEndpoint
 
 load_dotenv()
-
-# Configura logger local
 logger = logging.getLogger(__name__)
 
 class LLMInterface:
     """
     Interface unificada para APIs de LLMs (Factory Pattern).
-    Gerencia a conexão com OpenAI, DeepSeek, Groq, Google Gemini e Maritaca AI.
+    Gerencia a conexão com OpenAI, DeepSeek, Groq, Google Gemini, Maritaca AI e Hugging Face.
     """
 
     def __init__(
             self,
-            provider: Literal["openai", "deepseek", "groq", "google", "maritalk"],
+            provider: Literal["openai", "deepseek", "groq", "google", "maritalk", "huggingface"],
             model_name: str,
             temperature: float = 0.5,
             max_tokens: int = 1000,
@@ -37,7 +35,7 @@ class LLMInterface:
         self._llm: Optional[BaseChatModel] = None
 
     def _get_openai(self) -> ChatOpenAI:
-        """Conector para o GPT-4o / GPT-3.5"""
+        """Conector para o GPT"""
         api_key = self.api_key or os.getenv("OPENAI_API_KEY")
         if not api_key:
             logger.error("Tentativa de uso da OpenAI sem chave de API configurada.")
@@ -53,23 +51,27 @@ class LLMInterface:
     def _get_deepseek(self) -> ChatOpenAI:
         """
         Conector para DeepSeek (Compatível com OpenAI SDK).
+        Ajustado com a base_url oficial para os modelos V4 / Vision.
         """
         api_key = self.api_key or os.getenv("DEEPSEEK_API_KEY")
         if not api_key:
             logger.error("Tentativa de uso do DeepSeek sem chave de API configurada.")
             raise ValueError("DEEPSEEK_API_KEY não encontrada.")
 
+        base_url = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
+
         return ChatOpenAI(
             model=self.model_name,
-            base_url="https://api.deepseek.com", 
+            base_url=base_url,
             api_key=api_key,
             temperature=self.temperature,
-            max_tokens=self.max_tokens
+            max_tokens=self.max_tokens,
+            max_retries=3
         )
      
     def _get_groq(self) -> ChatGroq:
         """
-        Conector para rodar Llama 3 via Groq (Alta velocidade).
+        Conector para rodar Llama 3 / Qwen via Groq (Alta velocidade).
         """
         api_key = self.api_key or os.getenv("GROQ_API_KEY")
         if not api_key:
@@ -116,6 +118,24 @@ class LLMInterface:
             max_tokens=self.max_tokens
         )
 
+    def _get_huggingface(self) -> ChatHuggingFace:
+        """
+        Conector para rodar modelos open-weight via Hugging Face Serverless API.
+        """
+        api_key = self.api_key or os.getenv("HF_TOKEN")
+        if not api_key:
+            logger.error("Tentativa de uso do Hugging Face sem chave de API configurada.")
+            raise ValueError("HF_TOKEN não encontrada.")
+
+        llm = HuggingFaceEndpoint(
+            repo_id=self.model_name,
+            task="text-generation",
+            max_new_tokens=self.max_tokens,
+            temperature=self.temperature,
+            huggingfacehub_api_token=api_key
+        )
+        return ChatHuggingFace(llm=llm)
+
     def get_llm(self) -> BaseChatModel:
         """
         Retorna a instância do LangChain pronta para uso (Singleton da instância).
@@ -136,6 +156,8 @@ class LLMInterface:
                 self._llm = self._get_google()
             elif self.provider == "maritalk":
                 self._llm = self._get_maritalk()
+            elif self.provider == "huggingface":
+                self._llm = self._get_huggingface()
             else:
                 raise ValueError(f"Provedor '{self.provider}' não suportado.")
         except Exception as e:
