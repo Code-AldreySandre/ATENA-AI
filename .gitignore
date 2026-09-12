@@ -8,12 +8,7 @@ env/
 *.egg-info/
 .pytest_cache/
 
-notebooks/analysis_models_2019.ipynb
-notebooks/analysis_models_2022.ipynb
-notebooks/Braziliam_articles.ipynb
-notebooks/judge_analysis.ipynb
-notebooks/MSL_analysis.ipynb
-reports/paper_results_consolidation.ipynb
+
 
 # --- Envs ---
 .env
@@ -30,12 +25,9 @@ Thumbs.db
 logs/
 
 # --- DVC  ---
-/data/processed
-/data/outputs
 /data/external
 src/tests/sanity_check.py
 data/outputs/test_sanity
-data/analysis
 reports/
 
 

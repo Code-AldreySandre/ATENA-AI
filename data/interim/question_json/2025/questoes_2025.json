@@ -1026,7 +1026,7 @@
     },
     {
         "numero": 52,
-        "enunciado": "Sobre escalonamentos de transações de banco de dados, considere que Estado Inicial \né o estado do banco de dados antes da execução do escalonamento, e Estado Final é o estado do \nbanco de dados após a execução do escalonamento. Um escalonamento não serial S de n transações \né dito serializável se: \n \nI. For equivalente em conflito a algum escalonamento serial das mesmas n transações. \ntransações, com relação a pelo menos um estado inicial. \ntransações, com relação a todos os estados iniciais. \n \nQuais estão corretas?",
+        "enunciado": "Sobre escalonamentos de transações de banco de dados, considere que Estado Inicial  é o estado do banco de dados antes da execução do escalonamento, e Estado Final é o estado do banco de dados após a execução do escalonamento. Um escalonamento não serial S de n transações é dito serializável se: \n I. For equivalente em conflito a algum escalonamento serial das mesmas n transações. \n II. O estado final de S for o mesmo estado final de algum dos escalonamentos seriais das mesmas n transações, com relação a pelo menos um estado inicial. \n III. O estado final de S for o mesmo estado final de algum dos escalonamentos seriais das mesmas n transações, com relação a todos os estados iniciais. \n \nQuais estão corretas?",
         "alternativas": {
             "A": "Apenas I.",
             "B": "Apenas II.",

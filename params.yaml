@@ -1,8 +1,6 @@
   classification:
-    # Modelo escolhido deve bater com o Enum do AvailableModels no Python
-    model: "GEMINI_3_1_PRO"
-    # Lista de anos que serão processados no loop do DVC
+    model: "DEEPSEEK_V4_FLASH_VISION_EXP"
     years:
       - 2025
     
-    temperature: 0.0
+    temperature: 0.4
